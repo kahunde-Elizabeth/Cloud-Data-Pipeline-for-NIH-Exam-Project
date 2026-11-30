@@ -15,9 +15,10 @@ docker compose up -d --build
 ```
 
 First run downloads images and builds the API, so it takes a few minutes.
-Stop with `docker compose down` (keeps data) or `docker compose down -v` (wipes data).
+Stop with `docker compose stop` (keeps everything), `docker compose down` (removes the containers,
+keeps the data) or `docker compose down -v` (**wipes all data**).
 
-## What is built so far (steps 1 to 6 of Milestone 3)
+## What is built (Milestone 3)
 
 | Service | Containers | Zone | Purpose |
 | --- | --- | --- | --- |
@@ -69,6 +70,48 @@ Stop with `docker compose down` (keeps data) or `docker compose down -v` (wipes 
    or if a database node dies (the connection string lists all three nodes).
 5. The Kafka offset is committed **only after** the database commit. A crash replays the batch,
    and step 3 makes the replay harmless.
+
+## Database and stream: partition keys and consistency settings
+
+| Layer | Partition / shard key | Why this key | Replication and consistency |
+| --- | --- | --- | --- |
+| Redpanda topic `vaccinations` | 6 partitions, message key = `record_id` | Random UUIDs spread records evenly over partitions; a re-sent record lands in the same partition | 3 brokers, replication factor 3 (Raft). The producer uses `acks=all` (majority of replicas) and idempotence. **The API answers 200 only after this confirmation: the acknowledgement point.** |
+| Redpanda topic `sensor-readings` | 3 partitions, key = `sensor_id` | All readings of one fridge stay in order on one partition (needed for 1-minute windows and alerts) | RF 3, `acks=all` |
+| CockroachDB `vaccination_records` | Primary key `record_id` (UUID v4). CockroachDB splits a table into ranges by primary key | Random keys spread inserts over all ranges and nodes, so the 20% "hot district" does not create a hot range. `district_id` is deliberately **not** the leading key | 3 nodes, one per zone (`--locality=zone=zone-a/b/c`), replication factor 3, Raft: a write commits on 2 of 3 replicas |
+| Secondary indexes | `(district_id, device_ts)` for district queries; `received_at` **hash-sharded** (`USING HASH`) | Time-ordered inserts would all hit the last range; hash-sharding spreads them | Same as the table |
+| Logical duplicates | `UNIQUE (child_id, vaccine_code, dose_no)` | A child cannot get the same dose twice; enforced by the database, not only by code | |
+
+**Consistency settings, stated:**
+- **Isolation: SERIALIZABLE** (CockroachDB default, not lowered). Each processor batch is one
+  transaction; on a serialization conflict (SQLSTATE 40001) it is retried with jittered backoff.
+- **Idempotent writes:** `INSERT ... ON CONFLICT (record_id) DO NOTHING`, so a re-delivered
+  message changes nothing ("effectively once" = at-least-once delivery + idempotent writes).
+- **Offsets are committed only after the database commit**, so a crash re-processes rather than loses.
+- **Reads:** the read API reads committed data from the leaseholder (strongly consistent).
+  The aggregator reads `AS OF SYSTEM TIME '-1s'` (bounded staleness of 1 s) so its full recount
+  never blocks writers; dashboards are at most about 15 s + 1 s behind.
+- **CAP choice:** CP. If a node is cut off from the other two it cannot reach a majority and stops
+  accepting writes, so two versions of the truth cannot exist (no split-brain). The edge (tablets
+  with an offline outbox, MQTT with Last Will, SMS store-and-forward) keeps working meanwhile.
+- **Cache:** Valkey holds only derived totals (TTL 45 s, refreshed every 15 s); losing it loses nothing.
+
+## Departures from the Milestone 1 design (and why)
+
+| Milestone 1 design | In this prototype | Reason |
+| --- | --- | --- |
+| Three fault domains (racks / power / switches) at the NITA-U data centre | Docker Compose services labelled `zone-a`, `zone-b`, `zone-c` on one laptop | Annex A: one machine. The labels keep one database node and one broker per "zone"; a whole-zone failure is simulated by stopping that zone's containers |
+| Raxio Namanve disaster-recovery site; Silo object storage with backups replicated there | Not built | Annex A: full site or region outage is covered in the design only |
+| Load-balancer pair (floating IP) | One Nginx | One machine; Nginx shows the same behaviour that matters here (failover between API copies, per-device rate limit, 429 + Retry-After) |
+| Three ingestion APIs (one per fault domain) | Two (`ingest-api-1`, `-2`) | Memory on the 8 GB laptop; two copies are enough to show failover (fault F6) |
+| Three independent EMQX nodes | One Mosquitto broker | Lighter equivalent (Annex A); same MQTT behaviour used by the design: QoS 1, Last Will, shared subscriptions |
+| Redpanda Connect as the MQTT → Redpanda bridge | Small Python bridge (`sensor_bridge`), two copies | Same rule (acknowledge to MQTT only after Redpanda confirms) but unit-tested, including against a real Mosquitto |
+| Redis primary + replica + Sentinel | One Valkey cache | Redis 8 is AGPL-3.0; Valkey is BSD-3-Clause and protocol-compatible. One copy is enough because the cache only holds derived totals that the aggregator rebuilds within 15 s |
+| TLS on every connection; CockroachDB in secure mode | Plain connections inside the private Docker network; CockroachDB `--insecure` | Not yet done in the prototype (Annex B: TLS where feasible). Synthetic data only; no port except the demo ports is exposed |
+| Government single sign-on for dashboard users | `X-User` header looked up in the `users` table | Prototype stand-in; roles, the 403 rule and the audit log work exactly as designed |
+| Inbound SMS adapter (basic phones send records by SMS) | Not built; SMS is outbound only (fridge alerts, dose reminders) through a mock gateway | Time; the tablet path covers the required ingestion. The mock gateway follows Annex B (no real SMS) |
+| Edits of existing records (version check, last-writer-wins on HLC, `record_history`) | Tables exist (`version`, `updated_hlc`, `record_history`); the edit path is not built yet | Planned for experiment E6 (concurrent edits) |
+| Full national scale | k = 20: 112 tablets, 160 facilities and sensors, 30.6 records/s baseline | Annex A3; the laptop has 8 GB instead of the 16 GB standard |
+| CockroachDB default settings | `--cache=64MiB --max-sql-memory=96MiB`, internal timeseries storage turned off | Memory caps on the laptop; the internal timeseries kept each node near 100% CPU, and Prometheus already collects the same metrics |
 
 ## Try it (Windows PowerShell or Command Prompt, from the repo folder)
 
