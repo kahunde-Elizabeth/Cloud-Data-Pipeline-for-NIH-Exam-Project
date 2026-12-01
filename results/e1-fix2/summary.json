@@ -1,0 +1,31 @@
+{
+ "run_id": "e1-fix2",
+ "profile": "e1",
+ "k": 20,
+ "started": "2026-11-30T16:57:20.927+03:00",
+ "finished": "2026-11-30T17:08:05.513+03:00",
+ "url": "http://nginx:80",
+ "tablets": 112,
+ "hot_district": "D001",
+ "hot_share_of_tablets": 0.2,
+ "offline_share": 0.1,
+ "skewed_tablets": 4,
+ "resend_share": 0.0,
+ "records_created": 18326,
+ "records_acknowledged": 18326,
+ "records_never_acknowledged": 0,
+ "record_sends_incl_retries": 18326,
+ "requests": 2199,
+ "http_status": {
+  "200": 2199
+ },
+ "latency_ms": {
+  "p50": 20.0,
+  "p95": 64.6,
+  "p99": 129.4,
+  "mean": 27.6
+ },
+ "throughput_acked_per_s": 28.7,
+ "target_mean_per_s": 30.5,
+ "peak_acked_per_s": 341
+}

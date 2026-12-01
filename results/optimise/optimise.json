@@ -1,0 +1,11 @@
+{
+ "before": {
+  "full_scan": true,
+  "median_ms_incl_docker_exec": 5764
+ },
+ "index_build_s": 36.4,
+ "after": {
+  "full_scan": false,
+  "median_ms_incl_docker_exec": 1846
+ }
+}

@@ -1,0 +1,169 @@
+{
+ "test": "D1 durability (Annex C)",
+ "target": "broker",
+ "repeats": 20,
+ "present": 20,
+ "pass": true,
+ "rows": [
+  {
+   "n": 1,
+   "record_id": "d0d7e3c9-b88a-495b-bb56-9d237e4c9e0a",
+   "killed": "redpanda-2",
+   "ack_ms": 146,
+   "present": true,
+   "seconds_until_stored": 22.1
+  },
+  {
+   "n": 2,
+   "record_id": "167958f8-ff81-4cf8-9770-f719a89c38b0",
+   "killed": "redpanda-0",
+   "ack_ms": 196,
+   "present": true,
+   "seconds_until_stored": 20.2
+  },
+  {
+   "n": 3,
+   "record_id": "d1452d66-a397-43a6-a2b3-645442b4e23c",
+   "killed": "redpanda-1",
+   "ack_ms": 155,
+   "present": true,
+   "seconds_until_stored": 18.2
+  },
+  {
+   "n": 4,
+   "record_id": "d278a2e9-3dac-4d3b-8554-684cf6eb2245",
+   "killed": "redpanda-2",
+   "ack_ms": 134,
+   "present": true,
+   "seconds_until_stored": 18.2
+  },
+  {
+   "n": 5,
+   "record_id": "39ab6a74-0da4-467d-af6c-f2e933764bbc",
+   "killed": "redpanda-0",
+   "ack_ms": 146,
+   "present": true,
+   "seconds_until_stored": 20.8
+  },
+  {
+   "n": 6,
+   "record_id": "ff770bb7-2479-4624-a668-413b9c97f2c9",
+   "killed": "redpanda-2",
+   "ack_ms": 177,
+   "present": true,
+   "seconds_until_stored": 19.6
+  },
+  {
+   "n": 7,
+   "record_id": "62507859-4420-40a8-b9b5-6676a660901a",
+   "killed": "redpanda-1",
+   "ack_ms": 51,
+   "present": true,
+   "seconds_until_stored": 20.5
+  },
+  {
+   "n": 8,
+   "record_id": "7b75df6f-4c3b-44ee-a0c7-e11132caa434",
+   "killed": "redpanda-2",
+   "ack_ms": 172,
+   "present": true,
+   "seconds_until_stored": 18.5
+  },
+  {
+   "n": 9,
+   "record_id": "5ad7458b-396e-4494-b18a-d2eb29c333ee",
+   "killed": "redpanda-0",
+   "ack_ms": 151,
+   "present": true,
+   "seconds_until_stored": 7.5
+  },
+  {
+   "n": 10,
+   "record_id": "ea3238ab-fdd4-439c-9aed-ceebc9bb0ab5",
+   "killed": "redpanda-2",
+   "ack_ms": 152,
+   "present": true,
+   "seconds_until_stored": 18.5
+  },
+  {
+   "n": 11,
+   "record_id": "6431f0e0-1db8-426d-882d-e175aa113f7d",
+   "killed": "redpanda-0",
+   "ack_ms": 169,
+   "present": true,
+   "seconds_until_stored": 18.2
+  },
+  {
+   "n": 12,
+   "record_id": "784da53d-bfdd-4171-9ae2-6db25ff12769",
+   "killed": "redpanda-1",
+   "ack_ms": 33,
+   "present": true,
+   "seconds_until_stored": 18.4
+  },
+  {
+   "n": 13,
+   "record_id": "22a1b16e-0b29-4a5d-adee-42794dfddf56",
+   "killed": "redpanda-2",
+   "ack_ms": 33,
+   "present": true,
+   "seconds_until_stored": 18.3
+  },
+  {
+   "n": 14,
+   "record_id": "e93af49c-58d9-4d95-bd3c-2f6e47334e9a",
+   "killed": "redpanda-0",
+   "ack_ms": 147,
+   "present": true,
+   "seconds_until_stored": 18.0
+  },
+  {
+   "n": 15,
+   "record_id": "3182798a-6602-4755-ba17-c9e804c0dc73",
+   "killed": "redpanda-2",
+   "ack_ms": 149,
+   "present": true,
+   "seconds_until_stored": 18.2
+  },
+  {
+   "n": 16,
+   "record_id": "53b53959-1454-4645-825b-c5e9aa9cd2dc",
+   "killed": "redpanda-1",
+   "ack_ms": 53,
+   "present": true,
+   "seconds_until_stored": 18.8
+  },
+  {
+   "n": 17,
+   "record_id": "4962d8d7-0e32-4d3c-8705-6513c9adc3cf",
+   "killed": "redpanda-2",
+   "ack_ms": 52,
+   "present": true,
+   "seconds_until_stored": 18.9
+  },
+  {
+   "n": 18,
+   "record_id": "f339d90f-22a3-4542-b813-ef197eb835df",
+   "killed": "redpanda-0",
+   "ack_ms": 53,
+   "present": true,
+   "seconds_until_stored": 19.2
+  },
+  {
+   "n": 19,
+   "record_id": "461b5997-f6a2-4ebc-8fc6-48f21bd9ab8f",
+   "killed": "redpanda-2",
+   "ack_ms": 171,
+   "present": true,
+   "seconds_until_stored": 20.6
+  },
+  {
+   "n": 20,
+   "record_id": "7d01bd73-15d8-4a8d-8a70-fe633361a8e2",
+   "killed": "redpanda-0",
+   "ack_ms": 102,
+   "present": true,
+   "seconds_until_stored": 20.1
+  }
+ ]
+}

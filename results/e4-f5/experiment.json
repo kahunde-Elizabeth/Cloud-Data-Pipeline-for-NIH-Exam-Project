@@ -1,0 +1,258 @@
+{
+ "experiment": "e4",
+ "run_id": "e4-f5",
+ "events": [
+  {
+   "time": "2026-11-30T21:53:40.347+03:00",
+   "t_s": 0.2,
+   "event": "load_start",
+   "profile": "steady",
+   "args": "--minutes 12.00"
+  },
+  {
+   "time": "2026-11-30T21:58:43.840+03:00",
+   "t_s": 303.7,
+   "event": "fault_start",
+   "fault": "F5",
+   "action": "iptables DROP roach-2 <-> roach-0, roach-1 (clients can still reach roach-2)"
+  },
+  {
+   "time": "2026-11-30T22:00:45.855+03:00",
+   "t_s": 425.7,
+   "event": "fault_end",
+   "fault": "F5"
+  },
+  {
+   "time": "2026-11-30T22:06:30.790+03:00",
+   "t_s": 770.7,
+   "event": "load_end",
+   "exit_code": 0
+  }
+ ],
+ "fault": "F5",
+ "description": "isolate one database node (roach-2) from the other two, 2 minutes",
+ "timing": {
+  "baseline": {
+   "lag": 419.0,
+   "p95": NaN,
+   "acked": 29.23887369010479
+  },
+  "alarm_pairs_before_fault": 31,
+  "detection_s": 0.4,
+  "recovery_after_fault_end_s": 11.5,
+  "outage_to_recovery_s": 136.9,
+  "min_acked_per_s_during": 26.52370452801272,
+  "max_queue_lag_during": 1892.0,
+  "max_batch_p95_s_during": 29.0
+ },
+ "generator": {
+  "run_id": "e4-f5",
+  "profile": "steady",
+  "k": 20,
+  "started": "2026-11-30T21:53:45.648+03:00",
+  "finished": "2026-11-30T22:06:28.020+03:00",
+  "url": "http://nginx:80",
+  "tablets": 112,
+  "hot_district": "D001",
+  "hot_share_of_tablets": 0.2,
+  "offline_share": 0.1,
+  "skewed_tablets": 6,
+  "resend_share": 0.0,
+  "records_created": 21994,
+  "records_acknowledged": 21994,
+  "records_never_acknowledged": 0,
+  "record_sends_incl_retries": 22148,
+  "requests": 2748,
+  "http_status": {
+   "200": 2731,
+   "503": 17
+  },
+  "latency_ms": {
+   "p50": 33.0,
+   "p95": 2156.2,
+   "p99": 6300.9,
+   "mean": 328.0
+  },
+  "throughput_acked_per_s": 29.1,
+  "target_mean_per_s": 30.5,
+  "peak_acked_per_s": 348
+ },
+ "reconcile": {
+  "pass": true,
+  "lost": 0,
+  "phantom": 0,
+  "duplicate_record_id_rows": 0,
+  "duplicate_child_vaccine_dose": 0,
+  "acknowledged_distinct": 21994
+ },
+ "resources": {
+  "aggregator-1": {
+   "cpu_mean": 1.1,
+   "cpu_max": 26.79,
+   "mem_mean_mib": 34.7,
+   "mem_max_mib": 34.7
+  },
+  "aggregator-2": {
+   "cpu_mean": 0.2,
+   "cpu_max": 1.6,
+   "mem_mean_mib": 34.1,
+   "mem_max_mib": 34.1
+  },
+  "cache": {
+   "cpu_mean": 0.6,
+   "cpu_max": 1.61,
+   "mem_mean_mib": 5.9,
+   "mem_max_mib": 6.1
+  },
+  "cloud-data-pipeline-for-nih-exam-project-generator-run-4dc845f7056b": {
+   "cpu_mean": 4.2,
+   "cpu_max": 27.48,
+   "mem_mean_mib": 26.0,
+   "mem_max_mib": 26.9
+  },
+  "grafana": {
+   "cpu_mean": 2.2,
+   "cpu_max": 55.22,
+   "mem_mean_mib": 77.0,
+   "mem_max_mib": 77.7
+  },
+  "ingest-api-1": {
+   "cpu_mean": 7.1,
+   "cpu_max": 47.16,
+   "mem_mean_mib": 47.9,
+   "mem_max_mib": 57.2
+  },
+  "ingest-api-2": {
+   "cpu_mean": 7.4,
+   "cpu_max": 50.15,
+   "mem_mean_mib": 48.7,
+   "mem_max_mib": 58.7
+  },
+  "mosquitto": {
+   "cpu_mean": 0.3,
+   "cpu_max": 3.09,
+   "mem_mean_mib": 3.1,
+   "mem_max_mib": 3.4
+  },
+  "nginx": {
+   "cpu_mean": 0.8,
+   "cpu_max": 8.63,
+   "mem_mean_mib": 3.9,
+   "mem_max_mib": 5.0
+  },
+  "processor-1": {
+   "cpu_mean": 1.8,
+   "cpu_max": 12.47,
+   "mem_mean_mib": 45.6,
+   "mem_max_mib": 45.6
+  },
+  "processor-2": {
+   "cpu_mean": 1.7,
+   "cpu_max": 12.84,
+   "mem_mean_mib": 47.3,
+   "mem_max_mib": 50.3
+  },
+  "prometheus": {
+   "cpu_mean": 8.0,
+   "cpu_max": 79.26,
+   "mem_mean_mib": 114.5,
+   "mem_max_mib": 143.6
+  },
+  "read-api-1": {
+   "cpu_mean": 4.3,
+   "cpu_max": 48.85,
+   "mem_mean_mib": 69.2,
+   "mem_max_mib": 79.5
+  },
+  "read-api-2": {
+   "cpu_mean": 3.9,
+   "cpu_max": 36.85,
+   "mem_mean_mib": 74.8,
+   "mem_max_mib": 78.9
+  },
+  "redpanda-0": {
+   "cpu_mean": 9.3,
+   "cpu_max": 71.18,
+   "mem_mean_mib": 204.7,
+   "mem_max_mib": 216.2
+  },
+  "redpanda-1": {
+   "cpu_mean": 8.9,
+   "cpu_max": 51.58,
+   "mem_mean_mib": 209.3,
+   "mem_max_mib": 219.7
+  },
+  "redpanda-2": {
+   "cpu_mean": 7.6,
+   "cpu_max": 50.77,
+   "mem_mean_mib": 220.9,
+   "mem_max_mib": 231.6
+  },
+  "roach-0": {
+   "cpu_mean": 202.1,
+   "cpu_max": 289.1,
+   "mem_mean_mib": 430.6,
+   "mem_max_mib": 473.5
+  },
+  "roach-1": {
+   "cpu_mean": 182.8,
+   "cpu_max": 264.69,
+   "mem_mean_mib": 406.5,
+   "mem_max_mib": 452.6
+  },
+  "roach-2": {
+   "cpu_mean": 56.0,
+   "cpu_max": 155.12,
+   "mem_mean_mib": 383.5,
+   "mem_max_mib": 413.5
+  },
+  "sensor-agg-1": {
+   "cpu_mean": 1.9,
+   "cpu_max": 19.95,
+   "mem_mean_mib": 29.8,
+   "mem_max_mib": 32.8
+  },
+  "sensor-agg-2": {
+   "cpu_mean": 3.2,
+   "cpu_max": 80.48,
+   "mem_mean_mib": 29.2,
+   "mem_max_mib": 30.1
+  },
+  "sensor-bridge-1": {
+   "cpu_mean": 0.9,
+   "cpu_max": 12.2,
+   "mem_mean_mib": 26.8,
+   "mem_max_mib": 27.1
+  },
+  "sensor-bridge-2": {
+   "cpu_mean": 0.9,
+   "cpu_max": 10.72,
+   "mem_mean_mib": 26.8,
+   "mem_max_mib": 26.9
+  },
+  "sensor-sim": {
+   "cpu_mean": 3.0,
+   "cpu_max": 14.36,
+   "mem_mean_mib": 40.7,
+   "mem_max_mib": 41.0
+  },
+  "sms-gateway": {
+   "cpu_mean": 0.3,
+   "cpu_max": 3.26,
+   "mem_mean_mib": 20.1,
+   "mem_max_mib": 20.2
+  },
+  "sms-sender-1": {
+   "cpu_mean": 1.2,
+   "cpu_max": 10.77,
+   "mem_mean_mib": 37.1,
+   "mem_max_mib": 37.4
+  },
+  "sms-sender-2": {
+   "cpu_mean": 1.6,
+   "cpu_max": 13.48,
+   "mem_mean_mib": 39.3,
+   "mem_max_mib": 39.7
+  }
+ }
+}

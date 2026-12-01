@@ -1,0 +1,31 @@
+{
+ "run_id": "demo3",
+ "profile": "steady",
+ "k": 20,
+ "started": "2026-11-30T09:55:11.664+03:00",
+ "finished": "2026-11-30T09:56:57.316+03:00",
+ "url": "http://nginx:80",
+ "tablets": 112,
+ "hot_district": "D001",
+ "hot_share_of_tablets": 0.2,
+ "offline_share": 0.1,
+ "skewed_tablets": 4,
+ "resend_share": 0.0,
+ "records_created": 1828,
+ "records_acknowledged": 1828,
+ "records_never_acknowledged": 0,
+ "record_sends_incl_retries": 1828,
+ "requests": 322,
+ "http_status": {
+  "200": 322
+ },
+ "latency_ms": {
+  "p50": 48.9,
+  "p95": 575.6,
+  "p99": 1679.1,
+  "mean": 161.1
+ },
+ "throughput_acked_per_s": 18.7,
+ "target_mean_per_s": 30.5,
+ "peak_acked_per_s": 78
+}

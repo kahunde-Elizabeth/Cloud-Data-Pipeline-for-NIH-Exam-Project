@@ -53,13 +53,21 @@ LATENCY = Histogram("read_request_seconds", "Time to answer a read", ["endpoint"
 class Store:
     """CockroachDB access: users, audit_log and district_coverage."""
 
+    # E3 (200 dashboard users) showed 8 database connections in total (4 per copy) were the
+    # bottleneck: requests waited 5 s for a connection and failed. Pool size is now a setting,
+    # and user lookups are cached for USER_CACHE_S (a role change takes effect within that
+    # time). Audit writes stay synchronous: no audit row, no data.
+    POOL_MAX = int(os.getenv("READ_POOL_MAX", "16"))
+    USER_CACHE_S = float(os.getenv("USER_CACHE_S", "60"))
+
     def __init__(self, dsn: str):
         self.dsn = dsn
         self.pool = None
+        self._users: dict[str, tuple[float, dict | None]] = {}
 
     async def open(self):
         from psycopg_pool import AsyncConnectionPool
-        self.pool = AsyncConnectionPool(self.dsn, min_size=1, max_size=4, open=False, timeout=5,
+        self.pool = AsyncConnectionPool(self.dsn, min_size=2, max_size=self.POOL_MAX, open=False, timeout=5,
                                         kwargs={"autocommit": True, "connect_timeout": 5})
         await self.pool.open(wait=False)
 
@@ -68,6 +76,14 @@ class Store:
             await self.pool.close()
 
     async def user(self, username: str):
+        hit = self._users.get(username)
+        if hit and hit[0] > time.monotonic():
+            return hit[1]
+        value = await self._user_from_db(username)
+        self._users[username] = (time.monotonic() + self.USER_CACHE_S, value)
+        return value
+
+    async def _user_from_db(self, username: str):
         async with self.pool.connection() as conn:
             cur = await conn.execute(
                 "SELECT user_id, role, district_id FROM users WHERE username = %s", (username,))
@@ -105,6 +121,20 @@ class Store:
         return [{"alert_id": str(r[0]), "sensor_id": r[1], "facility_id": r[2], "district_id": r[3],
                  "kind": r[4], "detail": r[5], "temp_c": float(r[6]) if r[6] is not None else None,
                  "at": r[7].isoformat()} for r in rows]
+
+
+    async def facility(self, facility_id: str, days: int):
+        """Live (uncached) facility-level query: doses by vaccine and dose in the last N days."""
+        async with self.pool.connection() as conn:
+            row = await (await conn.execute(
+                "SELECT district_id FROM facilities WHERE facility_id = %s", (facility_id,))).fetchone()
+            if row is None:
+                return None, []
+            rows = await (await conn.execute(
+                "SELECT vaccine_code, dose_no, count(*) FROM vaccination_records "
+                "WHERE facility_id = %s AND device_ts > now() - %s::INT * INTERVAL '1 day' "
+                "GROUP BY 1, 2 ORDER BY 1, 2", (facility_id, days))).fetchall()
+        return row[0], [{"vaccine": r[0], "dose": int(r[1]), "doses": int(r[2])} for r in rows]
 
 
 class Cache:
@@ -255,6 +285,37 @@ async def national(request: Request,
     REQUESTS.labels(endpoint="national", outcome="ok").inc()
     LATENCY.labels(endpoint="national").observe(time.perf_counter() - started)
     return dict(by_week(value, week), source=source, instance=INSTANCE)
+
+
+@app.get("/v1/coverage/facilities/{facility_id}")
+async def facility(request: Request, facility_id: str,
+                   days: int = Query(30, ge=1, le=366),
+                   x_user: str | None = Header(None)):
+    """Facility-level view, read live from vaccination_records (not cached)."""
+    started = time.perf_counter()
+    if not re.match(r"^F\d{4}$", facility_id):
+        REQUESTS.labels(endpoint="facility", outcome="bad_request").inc()
+        raise HTTPException(400, "facility must look like F0001")
+    user = await who(request, x_user)
+    try:
+        district, rows = await request.app.state.store.facility(facility_id, days)
+    except Exception as exc:
+        log.warning("facility read failed: %s", exc)
+        raise HTTPException(503, "database unavailable", headers={"Retry-After": "5"})
+    resource = f"coverage/facility/{facility_id}"
+    params = {"days": days, "instance": INSTANCE}
+    if district is None:
+        raise HTTPException(404, "unknown facility")
+    if user["role"] == "district_officer" and user["district_id"] != district:
+        await audit_or_fail(request, user, "read_denied", resource, params)
+        REQUESTS.labels(endpoint="facility", outcome="denied").inc()
+        raise HTTPException(403, f"a district officer may read only facilities in {user['district_id']}")
+    await audit_or_fail(request, user, "read", resource, params)
+    REQUESTS.labels(endpoint="facility", outcome="ok").inc()
+    LATENCY.labels(endpoint="facility").observe(time.perf_counter() - started)
+    return {"facility_id": facility_id, "district_id": district, "days": days,
+            "total_doses": sum(r["doses"] for r in rows), "rows": rows,
+            "source": "database", "instance": INSTANCE}
 
 
 @app.get("/v1/alerts")

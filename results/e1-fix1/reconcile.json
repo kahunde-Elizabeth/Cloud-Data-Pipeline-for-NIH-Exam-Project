@@ -1,0 +1,29 @@
+{
+ "sent_distinct": 18329,
+ "acknowledged_distinct": 18329,
+ "stored_of_sent": 18329,
+ "lost": 0,
+ "lost_but_in_rejects": 0,
+ "phantom": 0,
+ "duplicate_record_id_rows": 0,
+ "duplicate_child_vaccine_dose": 0,
+ "stored_but_never_acknowledged": 0,
+ "sent_never_acknowledged_not_stored": 0,
+ "examples": {
+  "lost": [],
+  "phantom": []
+ },
+ "pass": true,
+ "run_ids": [
+  "e1-fix1"
+ ],
+ "drain": {
+  "method": "Prometheus sum(processor_lag_messages) == 0 three times, 5 s apart",
+  "waited_s": 10
+ },
+ "window": [
+  "2026-11-30T16:10:00.406000+03:00",
+  "2026-11-30T16:22:36.316000+03:00"
+ ],
+ "checked_at": "2026-11-30T13:22:11.015679+00:00"
+}

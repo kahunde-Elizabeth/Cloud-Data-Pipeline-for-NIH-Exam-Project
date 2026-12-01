@@ -16,3 +16,4 @@ The log below records what was built and tested each day.
 | 2026-11-23 | Step 5: mock SMS gateway, SMS sender (alert SMS, consent-only dose reminders, monthly cap, retries with expiry, cancel if dose given), encrypted caregiver phones, SMS dashboard |
 | 2026-11-23 | Step 6: load generator (Annex A3 profiles E1/E2/step-stress/steady/E6, Annex B data, sent/ack logs), reconcile (Annex C), MCV vaccine code, administered_at column |
 | 2026-11-30 | Milestone 3 finishing: README sections on partition keys and consistency settings and on departures from the Milestone 1 design; licences verified in THIRD_PARTY.md; AI_USE.md |
+| 2026-11-30 | Milestone 4 tools: experiment script (E1-E6, D1, faults F1-F6, supervised session, detection/recovery timing), concurrent-edit conflict policy in the processor, facility endpoint, 200 dashboard users, E6 conflict checker, facility index optimisation |

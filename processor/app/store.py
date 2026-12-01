@@ -12,6 +12,7 @@ import psycopg
 from psycopg import errors
 from psycopg.types.json import Jsonb
 
+from .edits import Edit, decide
 from .validate import Row
 
 log = logging.getLogger("processor.store")
@@ -152,3 +153,59 @@ class Store:
                      for j in all_rejects])
         await self.conn.commit()
         return stored, retries, dup_rejects
+
+    # ------------------------------------------------------------ edits (E6)
+    async def apply_edits(self, edits: list[Edit]) -> dict:
+        """Apply edits one at a time, each in its own serializable transaction (retried on
+        40001). Returns counts: applied, lost_conflict, repeated, unknown_record."""
+        counts = {"applied": 0, "lost_conflict": 0, "repeated": 0, "unknown_record": 0}
+        for edit in edits:
+            for attempt in range(1, 11):
+                try:
+                    outcome = await self._apply_edit(edit)
+                    await self.conn.commit()
+                    counts[outcome] += 1
+                    break
+                except errors.SerializationFailure:
+                    await self.conn.rollback()
+                    await asyncio.sleep(min(0.05 * 2 ** attempt, 2) * random.random())
+                except (psycopg.OperationalError, psycopg.InterfaceError) as exc:
+                    log.warning("lost database connection during an edit (%s); reconnecting", exc)
+                    try:
+                        await self.conn.close()
+                    except Exception:
+                        pass
+                    await self.connect()
+            else:
+                raise RuntimeError(f"edit {edit.edit_id} kept conflicting")
+        return counts
+
+    async def _apply_edit(self, edit: Edit) -> str:
+        async with self.conn.cursor() as cur:
+            await cur.execute("SELECT 1 FROM record_history WHERE edit_id = %s", (edit.edit_id,))
+            if await cur.fetchone():
+                return "repeated"
+            await cur.execute(
+                "SELECT version, updated_hlc, updated_by, batch_no FROM vaccination_records "
+                "WHERE record_id = %s FOR UPDATE", (edit.record_id,))
+            row = await cur.fetchone()
+            if row is None:
+                return "unknown_record"
+            version, hlc, by, old_batch = row[0], int(row[1]) if row[1] is not None else None, row[2], row[3]
+            old = {"batch_no": old_batch, "version": version, "hlc": hlc, "by": by}
+            if decide(version, hlc, by, edit) == "apply":
+                await cur.execute(
+                    "UPDATE vaccination_records SET batch_no = %s, version = version + 1, "
+                    "updated_hlc = %s, updated_by = %s WHERE record_id = %s",
+                    (edit.batch_no, edit.hlc, edit.facility_id, edit.record_id))
+                outcome, new_version = "applied", version + 1
+            else:
+                outcome, new_version = "lost_conflict", version
+            await cur.execute(
+                "INSERT INTO record_history (record_id, version, old_values, new_values, edit_hlc, "
+                "facility_id, outcome, edit_id) VALUES (%s, %s, %s, %s, %s, %s, %s, %s)",
+                (edit.record_id, new_version, Jsonb(old),
+                 Jsonb({"batch_no": edit.batch_no, "expected_version": edit.expected_version}),
+                 edit.hlc, edit.facility_id, outcome, edit.edit_id))
+            return outcome
+

@@ -1,0 +1,25 @@
+{
+ "run_id": "readers-test",
+ "virtual_users": 10,
+ "minutes": 0.5,
+ "requests": 135,
+ "requests_per_s": 4.5,
+ "http_status": {
+  "200": 135
+ },
+ "cache_hit_share_of_summaries": 0.947,
+ "latency_ms": {
+  "facility": {
+   "n": 41,
+   "p50": 120.5,
+   "p95": 373.0,
+   "p99": 512.3
+  },
+  "summary": {
+   "n": 94,
+   "p50": 86.7,
+   "p95": 191.7,
+   "p99": 1221.1
+  }
+ }
+}

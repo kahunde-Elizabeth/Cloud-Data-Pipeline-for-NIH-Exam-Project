@@ -1,0 +1,30 @@
+{
+ "run_id": "e3-after2",
+ "virtual_users": 200,
+ "minutes": 10.0,
+ "requests": 7984,
+ "requests_per_s": 13.3,
+ "http_status": {
+  "502": 4502,
+  "200": 2725,
+  "504": 52,
+  "503": 699,
+  "error:ReadTimeout": 5,
+  "error:ReadError": 1
+ },
+ "cache_hit_share_of_summaries": 0.834,
+ "latency_ms": {
+  "summary": {
+   "n": 2014,
+   "p50": 8396.4,
+   "p95": 23451.1,
+   "p99": 29688.6
+  },
+  "facility": {
+   "n": 711,
+   "p50": 9105.8,
+   "p95": 21556.6,
+   "p99": 29563.2
+  }
+ }
+}

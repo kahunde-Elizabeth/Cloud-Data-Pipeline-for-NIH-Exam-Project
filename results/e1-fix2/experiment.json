@@ -1,0 +1,228 @@
+{
+ "experiment": "e1",
+ "run_id": "e1-fix2",
+ "events": [
+  {
+   "time": "2026-11-30T16:57:17.060+03:00",
+   "t_s": 0.0,
+   "event": "load_start",
+   "profile": "e1",
+   "args": ""
+  },
+  {
+   "time": "2026-11-30T17:08:07.811+03:00",
+   "t_s": 650.8,
+   "event": "load_end",
+   "exit_code": 0
+  }
+ ],
+ "generator": {
+  "run_id": "e1-fix2",
+  "profile": "e1",
+  "k": 20,
+  "started": "2026-11-30T16:57:20.927+03:00",
+  "finished": "2026-11-30T17:08:05.513+03:00",
+  "url": "http://nginx:80",
+  "tablets": 112,
+  "hot_district": "D001",
+  "hot_share_of_tablets": 0.2,
+  "offline_share": 0.1,
+  "skewed_tablets": 4,
+  "resend_share": 0.0,
+  "records_created": 18326,
+  "records_acknowledged": 18326,
+  "records_never_acknowledged": 0,
+  "record_sends_incl_retries": 18326,
+  "requests": 2199,
+  "http_status": {
+   "200": 2199
+  },
+  "latency_ms": {
+   "p50": 20.0,
+   "p95": 64.6,
+   "p99": 129.4,
+   "mean": 27.6
+  },
+  "throughput_acked_per_s": 28.7,
+  "target_mean_per_s": 30.5,
+  "peak_acked_per_s": 341
+ },
+ "reconcile": {
+  "pass": true,
+  "lost": 0,
+  "phantom": 0,
+  "duplicate_record_id_rows": 0,
+  "duplicate_child_vaccine_dose": 0,
+  "acknowledged_distinct": 18326
+ },
+ "resources": {
+  "aggregator-1": {
+   "cpu_mean": 0.4,
+   "cpu_max": 6.98,
+   "mem_mean_mib": 36.2,
+   "mem_max_mib": 36.5
+  },
+  "aggregator-2": {
+   "cpu_mean": 0.2,
+   "cpu_max": 2.65,
+   "mem_mean_mib": 35.7,
+   "mem_max_mib": 35.9
+  },
+  "cache": {
+   "cpu_mean": 0.5,
+   "cpu_max": 1.32,
+   "mem_mean_mib": 6.3,
+   "mem_max_mib": 7.0
+  },
+  "cloud-data-pipeline-for-nih-exam-project-generator-run-631cfc4c1a54": {
+   "cpu_mean": 5.0,
+   "cpu_max": 65.8,
+   "mem_mean_mib": 30.4,
+   "mem_max_mib": 33.5
+  },
+  "grafana": {
+   "cpu_mean": 1.4,
+   "cpu_max": 30.6,
+   "mem_mean_mib": 90.7,
+   "mem_max_mib": 100.9
+  },
+  "ingest-api-1": {
+   "cpu_mean": 4.6,
+   "cpu_max": 50.82,
+   "mem_mean_mib": 47.1,
+   "mem_max_mib": 57.3
+  },
+  "ingest-api-2": {
+   "cpu_mean": 4.4,
+   "cpu_max": 49.5,
+   "mem_mean_mib": 48.1,
+   "mem_max_mib": 55.9
+  },
+  "mosquitto": {
+   "cpu_mean": 0.2,
+   "cpu_max": 0.97,
+   "mem_mean_mib": 3.1,
+   "mem_max_mib": 3.3
+  },
+  "nginx": {
+   "cpu_mean": 0.4,
+   "cpu_max": 1.04,
+   "mem_mean_mib": 5.0,
+   "mem_max_mib": 5.6
+  },
+  "processor-1": {
+   "cpu_mean": 3.2,
+   "cpu_max": 5.81,
+   "mem_mean_mib": 36.6,
+   "mem_max_mib": 39.1
+  },
+  "processor-2": {
+   "cpu_mean": 3.6,
+   "cpu_max": 16.43,
+   "mem_mean_mib": 35.3,
+   "mem_max_mib": 37.4
+  },
+  "prometheus": {
+   "cpu_mean": 3.5,
+   "cpu_max": 22.61,
+   "mem_mean_mib": 109.4,
+   "mem_max_mib": 111.4
+  },
+  "read-api-1": {
+   "cpu_mean": 3.2,
+   "cpu_max": 56.68,
+   "mem_mean_mib": 59.1,
+   "mem_max_mib": 68.3
+  },
+  "read-api-2": {
+   "cpu_mean": 3.3,
+   "cpu_max": 43.26,
+   "mem_mean_mib": 60.6,
+   "mem_max_mib": 64.4
+  },
+  "redpanda-0": {
+   "cpu_mean": 9.3,
+   "cpu_max": 61.96,
+   "mem_mean_mib": 202.9,
+   "mem_max_mib": 208.1
+  },
+  "redpanda-1": {
+   "cpu_mean": 9.4,
+   "cpu_max": 43.49,
+   "mem_mean_mib": 203.6,
+   "mem_max_mib": 211.4
+  },
+  "redpanda-2": {
+   "cpu_mean": 7.0,
+   "cpu_max": 28.34,
+   "mem_mean_mib": 214.4,
+   "mem_max_mib": 224.9
+  },
+  "roach-0": {
+   "cpu_mean": 49.0,
+   "cpu_max": 186.33,
+   "mem_mean_mib": 374.4,
+   "mem_max_mib": 436.6
+  },
+  "roach-1": {
+   "cpu_mean": 78.7,
+   "cpu_max": 203.49,
+   "mem_mean_mib": 409.6,
+   "mem_max_mib": 443.5
+  },
+  "roach-2": {
+   "cpu_mean": 55.9,
+   "cpu_max": 192.7,
+   "mem_mean_mib": 404.1,
+   "mem_max_mib": 438.9
+  },
+  "sensor-agg-1": {
+   "cpu_mean": 1.0,
+   "cpu_max": 2.32,
+   "mem_mean_mib": 28.7,
+   "mem_max_mib": 28.9
+  },
+  "sensor-agg-2": {
+   "cpu_mean": 1.9,
+   "cpu_max": 5.02,
+   "mem_mean_mib": 37.6,
+   "mem_max_mib": 38.0
+  },
+  "sensor-bridge-1": {
+   "cpu_mean": 0.5,
+   "cpu_max": 1.19,
+   "mem_mean_mib": 21.8,
+   "mem_max_mib": 21.9
+  },
+  "sensor-bridge-2": {
+   "cpu_mean": 0.5,
+   "cpu_max": 1.33,
+   "mem_mean_mib": 21.7,
+   "mem_max_mib": 21.9
+  },
+  "sensor-sim": {
+   "cpu_mean": 2.6,
+   "cpu_max": 6.21,
+   "mem_mean_mib": 39.7,
+   "mem_max_mib": 40.1
+  },
+  "sms-gateway": {
+   "cpu_mean": 0.1,
+   "cpu_max": 0.74,
+   "mem_mean_mib": 19.2,
+   "mem_max_mib": 19.2
+  },
+  "sms-sender-1": {
+   "cpu_mean": 0.8,
+   "cpu_max": 2.63,
+   "mem_mean_mib": 36.8,
+   "mem_max_mib": 37.3
+  },
+  "sms-sender-2": {
+   "cpu_mean": 0.9,
+   "cpu_max": 2.11,
+   "mem_mean_mib": 39.9,
+   "mem_max_mib": 41.2
+  }
+ }
+}

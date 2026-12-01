@@ -1,0 +1,292 @@
+{
+ "experiment": "e5",
+ "run_id": "e5-db",
+ "events": [
+  {
+   "time": "2026-12-01T06:53:12.834+03:00",
+   "t_s": 0.3,
+   "event": "load_start",
+   "profile": "e1",
+   "args": ""
+  },
+  {
+   "time": "2026-12-01T06:55:12.861+03:00",
+   "t_s": 120.3,
+   "event": "drain",
+   "node": "roach-0"
+  },
+  {
+   "time": "2026-12-01T06:56:06.871+03:00",
+   "t_s": 174.3,
+   "event": "restarted",
+   "node": "roach-0"
+  },
+  {
+   "time": "2026-12-01T06:56:06.908+03:00",
+   "t_s": 174.4,
+   "event": "healthy_again",
+   "node": "roach-0",
+   "waited_s": 0.03715139999985695
+  },
+  {
+   "time": "2026-12-01T06:56:26.909+03:00",
+   "t_s": 194.4,
+   "event": "drain",
+   "node": "roach-1"
+  },
+  {
+   "time": "2026-12-01T06:57:09.186+03:00",
+   "t_s": 236.6,
+   "event": "restarted",
+   "node": "roach-1"
+  },
+  {
+   "time": "2026-12-01T06:57:09.211+03:00",
+   "t_s": 236.7,
+   "event": "healthy_again",
+   "node": "roach-1",
+   "waited_s": 0.023774500004947186
+  },
+  {
+   "time": "2026-12-01T06:57:29.211+03:00",
+   "t_s": 256.7,
+   "event": "drain",
+   "node": "roach-2"
+  },
+  {
+   "time": "2026-12-01T06:57:58.021+03:00",
+   "t_s": 285.5,
+   "event": "restarted",
+   "node": "roach-2"
+  },
+  {
+   "time": "2026-12-01T06:57:58.062+03:00",
+   "t_s": 285.5,
+   "event": "healthy_again",
+   "node": "roach-2",
+   "waited_s": 0.04120450001209974
+  },
+  {
+   "time": "2026-12-01T06:58:18.064+03:00",
+   "t_s": 305.5,
+   "event": "rolling_restart_done",
+   "component": "db"
+  },
+  {
+   "time": "2026-12-01T07:04:01.629+03:00",
+   "t_s": 649.1,
+   "event": "load_end",
+   "exit_code": 0
+  }
+ ],
+ "component": "db",
+ "generator": {
+  "run_id": "e5-db",
+  "profile": "e1",
+  "k": 20,
+  "started": "2026-12-01T06:53:17.359+03:00",
+  "finished": "2026-12-01T07:04:00.719+03:00",
+  "url": "http://nginx:80",
+  "tablets": 112,
+  "hot_district": "D001",
+  "hot_share_of_tablets": 0.2,
+  "offline_share": 0.1,
+  "skewed_tablets": 7,
+  "resend_share": 0.0,
+  "records_created": 18329,
+  "records_acknowledged": 18329,
+  "records_never_acknowledged": 0,
+  "record_sends_incl_retries": 18329,
+  "requests": 2242,
+  "http_status": {
+   "200": 2242
+  },
+  "latency_ms": {
+   "p50": 23.1,
+   "p95": 89.5,
+   "p99": 809.3,
+   "mean": 69.1
+  },
+  "throughput_acked_per_s": 28.9,
+  "target_mean_per_s": 30.5,
+  "peak_acked_per_s": 199
+ },
+ "reconcile": {
+  "pass": false,
+  "lost": 0,
+  "phantom": 55500,
+  "duplicate_record_id_rows": 0,
+  "duplicate_child_vaccine_dose": 0,
+  "acknowledged_distinct": 36656
+ },
+ "resources": {
+  "aggregator-1": {
+   "cpu_mean": 0.6,
+   "cpu_max": 24.43,
+   "mem_mean_mib": 32.1,
+   "mem_max_mib": 32.5
+  },
+  "aggregator-2": {
+   "cpu_mean": 0.2,
+   "cpu_max": 3.97,
+   "mem_mean_mib": 32.1,
+   "mem_max_mib": 32.3
+  },
+  "cache": {
+   "cpu_mean": 0.4,
+   "cpu_max": 0.76,
+   "mem_mean_mib": 4.6,
+   "mem_max_mib": 4.9
+  },
+  "cloud-data-pipeline-for-nih-exam-project-generator-run-3d50b0ab1ecc": {
+   "cpu_mean": 3.7,
+   "cpu_max": 44.66,
+   "mem_mean_mib": 24.5,
+   "mem_max_mib": 25.3
+  },
+  "grafana": {
+   "cpu_mean": 0.5,
+   "cpu_max": 4.91,
+   "mem_mean_mib": 64.8,
+   "mem_max_mib": 72.0
+  },
+  "ingest-api-1": {
+   "cpu_mean": 5.7,
+   "cpu_max": 40.23,
+   "mem_mean_mib": 48.3,
+   "mem_max_mib": 58.5
+  },
+  "ingest-api-2": {
+   "cpu_mean": 4.7,
+   "cpu_max": 29.2,
+   "mem_mean_mib": 45.9,
+   "mem_max_mib": 46.1
+  },
+  "mosquitto": {
+   "cpu_mean": 0.2,
+   "cpu_max": 0.57,
+   "mem_mean_mib": 2.5,
+   "mem_max_mib": 2.6
+  },
+  "nginx": {
+   "cpu_mean": 0.4,
+   "cpu_max": 1.19,
+   "mem_mean_mib": 3.8,
+   "mem_max_mib": 3.8
+  },
+  "processor-1": {
+   "cpu_mean": 3.0,
+   "cpu_max": 13.58,
+   "mem_mean_mib": 42.3,
+   "mem_max_mib": 42.6
+  },
+  "processor-2": {
+   "cpu_mean": 3.1,
+   "cpu_max": 5.86,
+   "mem_mean_mib": 46.6,
+   "mem_max_mib": 47.2
+  },
+  "prometheus": {
+   "cpu_mean": 3.7,
+   "cpu_max": 13.46,
+   "mem_mean_mib": 113.5,
+   "mem_max_mib": 122.1
+  },
+  "read-api-1": {
+   "cpu_mean": 3.9,
+   "cpu_max": 51.07,
+   "mem_mean_mib": 66.5,
+   "mem_max_mib": 74.5
+  },
+  "read-api-2": {
+   "cpu_mean": 2.5,
+   "cpu_max": 32.9,
+   "mem_mean_mib": 70.9,
+   "mem_max_mib": 80.4
+  },
+  "redpanda-0": {
+   "cpu_mean": 8.0,
+   "cpu_max": 38.76,
+   "mem_mean_mib": 225.6,
+   "mem_max_mib": 232.2
+  },
+  "redpanda-1": {
+   "cpu_mean": 8.0,
+   "cpu_max": 34.67,
+   "mem_mean_mib": 225.6,
+   "mem_max_mib": 232.8
+  },
+  "redpanda-2": {
+   "cpu_mean": 8.8,
+   "cpu_max": 54.75,
+   "mem_mean_mib": 219.9,
+   "mem_max_mib": 232.4
+  },
+  "roach-0": {
+   "cpu_mean": 78.1,
+   "cpu_max": 232.8,
+   "mem_mean_mib": 378.2,
+   "mem_max_mib": 506.7
+  },
+  "roach-1": {
+   "cpu_mean": 70.6,
+   "cpu_max": 233.25,
+   "mem_mean_mib": 364.9,
+   "mem_max_mib": 506.1
+  },
+  "roach-2": {
+   "cpu_mean": 98.6,
+   "cpu_max": 419.64,
+   "mem_mean_mib": 398.8,
+   "mem_max_mib": 510.9
+  },
+  "sensor-agg-1": {
+   "cpu_mean": 2.0,
+   "cpu_max": 10.14,
+   "mem_mean_mib": 33.6,
+   "mem_max_mib": 34.3
+  },
+  "sensor-agg-2": {
+   "cpu_mean": 1.1,
+   "cpu_max": 2.41,
+   "mem_mean_mib": 29.9,
+   "mem_max_mib": 30.1
+  },
+  "sensor-bridge-1": {
+   "cpu_mean": 0.5,
+   "cpu_max": 1.4,
+   "mem_mean_mib": 29.0,
+   "mem_max_mib": 29.4
+  },
+  "sensor-bridge-2": {
+   "cpu_mean": 0.5,
+   "cpu_max": 1.52,
+   "mem_mean_mib": 28.9,
+   "mem_max_mib": 29.4
+  },
+  "sensor-sim": {
+   "cpu_mean": 2.5,
+   "cpu_max": 8.28,
+   "mem_mean_mib": 34.9,
+   "mem_max_mib": 36.1
+  },
+  "sms-gateway": {
+   "cpu_mean": 0.3,
+   "cpu_max": 3.92,
+   "mem_mean_mib": 20.8,
+   "mem_max_mib": 20.9
+  },
+  "sms-sender-1": {
+   "cpu_mean": 1.3,
+   "cpu_max": 10.68,
+   "mem_mean_mib": 34.8,
+   "mem_max_mib": 35.0
+  },
+  "sms-sender-2": {
+   "cpu_mean": 0.8,
+   "cpu_max": 13.1,
+   "mem_mean_mib": 37.5,
+   "mem_max_mib": 37.6
+  }
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "run_id": "e5-db",
+ "profile": "e1",
+ "k": 20,
+ "started": "2026-12-01T06:53:17.359+03:00",
+ "finished": "2026-12-01T07:04:00.719+03:00",
+ "url": "http://nginx:80",
+ "tablets": 112,
+ "hot_district": "D001",
+ "hot_share_of_tablets": 0.2,
+ "offline_share": 0.1,
+ "skewed_tablets": 7,
+ "resend_share": 0.0,
+ "records_created": 18329,
+ "records_acknowledged": 18329,
+ "records_never_acknowledged": 0,
+ "record_sends_incl_retries": 18329,
+ "requests": 2242,
+ "http_status": {
+  "200": 2242
+ },
+ "latency_ms": {
+  "p50": 23.1,
+  "p95": 89.5,
+  "p99": 809.3,
+  "mean": 69.1
+ },
+ "throughput_acked_per_s": 28.9,
+ "target_mean_per_s": 30.5,
+ "peak_acked_per_s": 199
+}

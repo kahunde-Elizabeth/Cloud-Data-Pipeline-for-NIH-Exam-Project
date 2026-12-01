@@ -1,0 +1,102 @@
+ Container cloud-data-pipeline-for-nih-exam-project-generator-run-33205419c05c Creating 
+ Container cloud-data-pipeline-for-nih-exam-project-generator-run-33205419c05c Created 
+run e1-fix1: e1 (steady 611/k records/s), k = 20, 112 tablets, about 18,330 records over 10 min
+[   10 s] target   30.6/s  acked    4.7/s  total acked      47  waiting on tablets    255  429 0  errors 0
+[   20 s] target   30.6/s  acked   16.3/s  total acked     210  waiting on tablets    398  429 0  errors 0
+[   30 s] target   30.6/s  acked   34.2/s  total acked     552  waiting on tablets    363  429 0  errors 0
+[   40 s] target   30.6/s  acked    7.5/s  total acked     627  waiting on tablets    606  429 0  errors 0
+[   50 s] target   30.6/s  acked   43.1/s  total acked    1058  waiting on tablets    492  429 0  errors 0
+[   61 s] target   30.6/s  acked   25.6/s  total acked    1314  waiting on tablets    540  429 0  errors 0
+[   71 s] target   30.6/s  acked    0.0/s  total acked    1314  waiting on tablets    858  429 0  errors 5
+[   81 s] target   30.6/s  acked   74.5/s  total acked    2059  waiting on tablets    420  429 0  errors 8
+[   91 s] target   30.6/s  acked   26.7/s  total acked    2326  waiting on tablets    457  429 0  errors 8
+[  101 s] target   30.6/s  acked   21.5/s  total acked    2541  waiting on tablets    547  429 0  errors 8
+[  111 s] target   30.6/s  acked   21.7/s  total acked    2758  waiting on tablets    637  429 0  errors 8
+[  121 s] target   30.6/s  acked   38.6/s  total acked    3144  waiting on tablets    555  429 0  errors 8
+[  131 s] target   30.6/s  acked   28.3/s  total acked    3427  waiting on tablets    579  429 0  errors 8
+[  141 s] target   30.6/s  acked   24.1/s  total acked    3668  waiting on tablets    642  429 0  errors 8
+[  151 s] target   30.6/s  acked   35.1/s  total acked    4019  waiting on tablets    599  429 0  errors 8
+[  161 s] target   30.6/s  acked   35.8/s  total acked    4377  waiting on tablets    544  429 0  errors 8
+[  171 s] target   30.6/s  acked   17.2/s  total acked    4549  waiting on tablets    678  429 0  errors 8
+[  181 s] target   30.6/s  acked   35.8/s  total acked    4907  waiting on tablets    625  429 0  errors 8
+[  191 s] target   30.6/s  acked   21.0/s  total acked    5117  waiting on tablets    721  429 0  errors 8
+[  201 s] target   30.6/s  acked   37.4/s  total acked    5491  waiting on tablets    655  429 0  errors 8
+[  211 s] target   30.6/s  acked   22.3/s  total acked    5714  waiting on tablets    738  429 0  errors 8
+[  221 s] target   30.6/s  acked   34.6/s  total acked    6060  waiting on tablets    698  429 0  errors 8
+[  231 s] target   30.6/s  acked   29.3/s  total acked    6353  waiting on tablets    711  429 0  errors 8
+[  241 s] target   30.6/s  acked   36.0/s  total acked    6713  waiting on tablets    656  429 0  errors 8
+[  251 s] target   30.6/s  acked   21.1/s  total acked    6924  waiting on tablets    747  429 0  errors 8
+[  261 s] target   30.6/s  acked   29.9/s  total acked    7223  waiting on tablets    765  429 0  errors 8
+[  272 s] target   30.6/s  acked   27.2/s  total acked    7495  waiting on tablets    807  429 0  errors 8
+[  282 s] target   30.6/s  acked   35.4/s  total acked    7849  waiting on tablets    782  429 0  errors 8
+[  292 s] target   30.6/s  acked   30.4/s  total acked    8153  waiting on tablets    786  429 0  errors 8
+[  303 s] target   30.6/s  acked    7.2/s  total acked    8225  waiting on tablets   1034  429 0  errors 8
+[  313 s] target   30.6/s  acked    0.0/s  total acked    8225  waiting on tablets   1349  429 0  errors 16
+[  324 s] target   30.6/s  acked    0.0/s  total acked    8225  waiting on tablets   1683  429 8  errors 74
+[  335 s] target   30.6/s  acked   32.9/s  total acked    8554  waiting on tablets   1682  429 8  errors 80
+[  345 s] target   30.6/s  acked  131.3/s  total acked    9867  waiting on tablets    682  429 8  errors 80
+[  355 s] target   30.6/s  acked   13.2/s  total acked    9999  waiting on tablets    855  429 8  errors 80
+[  365 s] target   30.6/s  acked   16.4/s  total acked   10163  waiting on tablets    997  429 8  errors 80
+[  375 s] target   30.6/s  acked   35.6/s  total acked   10519  waiting on tablets    949  429 8  errors 80
+[  385 s] target   30.6/s  acked   25.4/s  total acked   10773  waiting on tablets   1002  429 8  errors 80
+[  395 s] target   30.6/s  acked   25.1/s  total acked   11024  waiting on tablets   1054  429 8  errors 80
+[  405 s] target   30.6/s  acked   38.0/s  total acked   11404  waiting on tablets    980  429 8  errors 80
+[  415 s] target   30.6/s  acked   22.9/s  total acked   11633  waiting on tablets   1057  429 8  errors 80
+[  425 s] target   30.6/s  acked   28.9/s  total acked   11922  waiting on tablets   1076  429 8  errors 80
+[  435 s] target   30.6/s  acked   27.4/s  total acked   12196  waiting on tablets   1108  429 8  errors 80
+[  445 s] target   30.6/s  acked   30.0/s  total acked   12496  waiting on tablets   1114  429 8  errors 80
+[  455 s] target   30.6/s  acked   19.3/s  total acked   12689  waiting on tablets   1240  429 8  errors 80
+[  466 s] target   30.6/s  acked   13.8/s  total acked   12827  waiting on tablets   1409  429 8  errors 80
+[  476 s] target   30.6/s  acked   60.8/s  total acked   13435  waiting on tablets   1105  429 8  errors 80
+[  486 s] target   30.6/s  acked   44.5/s  total acked   13880  waiting on tablets    967  429 8  errors 80
+[  496 s] target   30.6/s  acked   18.6/s  total acked   14066  waiting on tablets   1086  429 8  errors 80
+[  506 s] target   30.6/s  acked   22.7/s  total acked   14293  waiting on tablets   1165  429 8  errors 80
+[  516 s] target   30.6/s  acked   27.9/s  total acked   14572  waiting on tablets   1190  429 8  errors 80
+[  526 s] target   30.6/s  acked   45.4/s  total acked   15026  waiting on tablets   1044  429 8  errors 80
+[  536 s] target   30.6/s  acked   34.7/s  total acked   15373  waiting on tablets   1002  429 8  errors 80
+[  546 s] target   30.6/s  acked   23.8/s  total acked   15611  waiting on tablets   1070  429 8  errors 80
+[  556 s] target   30.6/s  acked   23.6/s  total acked   15847  waiting on tablets   1139  429 8  errors 80
+[  566 s] target   30.6/s  acked   38.3/s  total acked   16230  waiting on tablets   1059  429 8  errors 80
+[  576 s] target   30.6/s  acked   17.0/s  total acked   16400  waiting on tablets   1195  429 8  errors 80
+[  586 s] target   30.6/s  acked   29.0/s  total acked   16690  waiting on tablets   1210  429 8  errors 80
+[  596 s] target   30.6/s  acked   33.6/s  total acked   17026  waiting on tablets   1182  429 8  errors 80
+[  606 s] target    0.0/s  acked   98.4/s  total acked   18010  waiting on tablets    319  429 8  errors 80
+[  616 s] target    0.0/s  acked   17.3/s  total acked   18183  waiting on tablets    146  429 8  errors 80
+[  626 s] target    0.0/s  acked   11.6/s  total acked   18299  waiting on tablets     30  429 8  errors 80
+[  636 s] target    0.0/s  acked    2.7/s  total acked   18326  waiting on tablets      3  429 8  errors 80
+{
+ "run_id": "e1-fix1",
+ "profile": "e1",
+ "k": 20,
+ "started": "2026-11-30T16:10:58.613+03:00",
+ "finished": "2026-11-30T16:21:41.359+03:00",
+ "url": "http://nginx:80",
+ "tablets": 112,
+ "hot_district": "D001",
+ "hot_share_of_tablets": 0.2,
+ "offline_share": 0.1,
+ "skewed_tablets": 2,
+ "resend_share": 0.0,
+ "records_created": 18329,
+ "records_acknowledged": 18329,
+ "records_never_acknowledged": 0,
+ "record_sends_incl_retries": 18985,
+ "requests": 2478,
+ "http_status": {
+  "200": 2390,
+  "503": 79,
+  "429": 8,
+  "error:ReadTimeout": 1
+ },
+ "latency_ms": {
+  "p50": 70.4,
+  "p95": 7364.3,
+  "p99": 15391.2,
+  "mean": 1165.1
+ },
+ "throughput_acked_per_s": 28.8,
+ "target_mean_per_s": 30.5,
+ "peak_acked_per_s": 408
+}
+
+logs in results/e1-fix1/ ; now run: docker compose run --rm reconcile e1-fix1

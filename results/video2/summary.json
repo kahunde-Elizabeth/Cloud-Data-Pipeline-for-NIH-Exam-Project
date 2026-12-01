@@ -1,0 +1,31 @@
+{
+ "run_id": "video2",
+ "profile": "steady",
+ "k": 20,
+ "started": "2026-11-30T12:44:56.841+03:00",
+ "finished": "2026-11-30T12:46:14.516+03:00",
+ "url": "http://nginx:80",
+ "tablets": 112,
+ "hot_district": "D001",
+ "hot_share_of_tablets": 0.2,
+ "offline_share": 0.1,
+ "skewed_tablets": 8,
+ "resend_share": 0.0,
+ "records_created": 906,
+ "records_acknowledged": 906,
+ "records_never_acknowledged": 0,
+ "record_sends_incl_retries": 906,
+ "requests": 209,
+ "http_status": {
+  "200": 209
+ },
+ "latency_ms": {
+  "p50": 269.6,
+  "p95": 2906.5,
+  "p99": 5661.9,
+  "mean": 707.1
+ },
+ "throughput_acked_per_s": 13.1,
+ "target_mean_per_s": 30.5,
+ "peak_acked_per_s": 61
+}

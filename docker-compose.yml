@@ -259,6 +259,7 @@ services:
     depends_on: [roach-0, roach-1, roach-2]
     environment:
       COCKROACH_LICENSE: ${COCKROACH_LICENSE:-}
+      COCKROACH_ORG: ${COCKROACH_ORG:-}
     volumes: ["./db:/db:ro"]
     entrypoint: ["/bin/bash", "-c"]
     command:
@@ -268,6 +269,11 @@ services:
           echo "waiting for the three nodes ..."; sleep 3
         done
         until cockroach sql $$H -e "SELECT 1" >/dev/null 2>&1; do sleep 2; done
+        # Licence (CockroachDB 24.3 throttles a cluster 7 days after creation without one).
+        # Each SET CLUSTER SETTING must be its own statement.
+        if [ -n "$$COCKROACH_ORG" ]; then
+          cockroach sql $$H -e "SET CLUSTER SETTING cluster.organization = '$$COCKROACH_ORG';"
+        fi
         if [ -n "$$COCKROACH_LICENSE" ]; then
           cockroach sql $$H -e "SET CLUSTER SETTING enterprise.license = '$$COCKROACH_LICENSE';"
         fi
@@ -418,7 +424,11 @@ services:
     profiles: [tools]
     labels: { nidh.zone: edge }
     mem_limit: 160m
-    environment: { SCALE_K: "20", GENERATOR_URL: "http://nginx:80", RESULTS_DIR: /results }
+    env_file:
+      - path: .env
+        required: false
+    environment: { SCALE_K: "20", GENERATOR_URL: "http://nginx:80", RESULTS_DIR: /results,
+                   PROMETHEUS_URL: "http://prometheus:9090" }
     volumes: ["./results:/results"]
 
   reconcile:

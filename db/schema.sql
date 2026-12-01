@@ -66,6 +66,10 @@ CREATE TABLE IF NOT EXISTS record_history (
     INDEX idx_hist_record (record_id)
 );
 
+-- E6 (M3 step 7): each edit carries an edit_id, so a re-sent edit is applied at most once.
+ALTER TABLE record_history ADD COLUMN IF NOT EXISTS edit_id UUID;
+CREATE UNIQUE INDEX IF NOT EXISTS uq_hist_edit ON record_history (edit_id);
+
 CREATE TABLE IF NOT EXISTS rejects (
     reject_id    UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     record_id    UUID,

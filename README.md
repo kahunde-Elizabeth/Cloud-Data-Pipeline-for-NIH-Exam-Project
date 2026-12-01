@@ -328,6 +328,74 @@ Annex C evidence.
 **Lease failover:** `docker stop aggregator-1` (if it holds the lease), wait 30 s, and
 `aggregator-2` logs "took the lease". Start it again with `docker start aggregator-1`.
 
+## Milestone 4: experiments (E1-E6, D1, fault menu, supervised session)
+
+One script runs every experiment and saves all the evidence in `results/<run-id>/`:
+`experiment.json` (timings, fault start/end, detection and recovery times, reconcile result,
+resource peaks), `metrics.csv` (health signals from Prometheus every 2 s), `resources.csv`
+(`docker stats` every 10 s), the generator's `summary.json`, `timeline.csv`, `sent.log`, `ack.log`,
+and `reconcile.md` (Annex C: lost / phantom / duplicates). It uses only the Python standard
+library, so it runs with the Python already on the laptop.
+
+### Once, before the first experiment
+
+```
+docker pull nicolaka/netshoot:v0.13          # network tools for F4 / F5 (about 200 MB)
+docker compose up -d --build                 # new processor (edits), read API (facility endpoint)
+docker compose up -d --force-recreate db-init   # adds record_history.edit_id + 150 officers, 100 analysts
+docker compose logs db-init --tail 5         # should end without errors
+```
+
+### Run order (about 3 hours in total)
+
+| # | Command | Time | What it shows |
+| --- | --- | --- | --- |
+| 1 | `python scripts/experiment.py e1 --run-id e1-run1` (then `e1-run2`, `e1-run3`) | 3 x 11 min | E1 baseline, 30.55 rec/s; run 3 times for spread |
+| 2 | `python scripts/experiment.py e2 --run-id e2` | ~40 min | E2 campaign burst, then step-stress 2x and 3x |
+| 3 | `python scripts/experiment.py e3 --run-id e3-before` | 11 min | E3 200 dashboard users (70% summary, 30% facility) with E1 load |
+| 4 | `python scripts/experiment.py optimise` then `... e3 --run-id e3-after` | 12 min | facility index: plan before/after, E3 again |
+| 5 | `python scripts/experiment.py e4 F1 --run-id e4-f1` | 13 min | database node hard-stop |
+| 6 | `python scripts/experiment.py e4 F3 --run-id e4-f3` | 13 min | processor killed mid-batch |
+| 7 | `python scripts/experiment.py e4 F4 --run-id e4-f4` | 13 min | 500 ms delay + 5% loss to the database |
+| 8 | `python scripts/experiment.py e5 db --run-id e5-db` | ~11 min | rolling restart of the 3 database nodes under E1 load |
+| 9 | `python scripts/experiment.py e6 --run-id e6` | ~11 min | 3% re-sends, 500-record batch x3, 100 children with 2 concurrent edits |
+| 10 | `python scripts/experiment.py d1 --repeat 20` | ~15 min | Annex C D1: kill the broker that leads the record's partition right after the 200 |
+
+At least three faults are needed and one must be F1 or F5; F2, F5 and F6 work the same way
+(`e4 F2`, `e4 F5`, `e4 F6`). For the **supervised session** practise
+`python scripts/experiment.py session F1` (3 min baseline, fault, 3 min recovery); on the day the
+fault is drawn by lot, so practise each one once. Each run ends by printing the acknowledged count,
+latency, reconcile PASS/FAIL and, for faults, detection and recovery times.
+
+### How detection and recovery are measured
+
+- **Detection** = seconds from the fault to the first 2-second sample in which monitoring shows it
+  (F1/F5: live nodes < 3 or under-replicated ranges; F2: brokers up < 3 or under-replicated
+  partitions; F3: processors up < 2; F4: queue lag or batch p95 rises well above the baseline;
+  F6: an API down or errors). Prometheus scrapes every 5 s, so the resolution is about 5 s.
+- **Recovery** = seconds from the end of the fault until every health signal is normal for three
+  samples in a row (all nodes up, no under-replicated ranges, queue lag back near baseline).
+- **Correctness** is not taken from the dashboards: `reconcile` compares `ack.log` with the
+  database after every run (Lost = Phantom = duplicates = 0).
+
+### Conflict policy for concurrent edits (E6)
+
+An edit carries `expected_version`, a hybrid-logical-clock value `hlc`, the `facility_id` and an
+`edit_id`. If `expected_version` equals the stored version the edit is applied. Otherwise **last
+writer wins on (hlc, facility_id)**: the larger hlc wins and the larger facility_id breaks a tie,
+so every node reaches the same answer. Every edit, winner or loser, is written to `record_history`
+with outcome `applied` or `lost_conflict`, so nothing is silently dropped; a re-sent edit (same
+`edit_id`) is skipped. `generator/app/e6_conflicts.py` checks the final state of every record
+against this rule and writes `results/e6/e6_conflicts.md`.
+
+### Optimisation
+
+The facility query (`GET /v1/coverage/facilities/{id}`) filters on `facility_id` and `device_ts`.
+There was no index on those columns, so CockroachDB scanned the whole table (`FULL SCAN` in
+`results/optimise/explain_before.txt`). `db/optimise.sql` adds
+`idx_facility_time (facility_id, device_ts) STORING (vaccine_code, dose_no)`; the effect is measured
+by comparing facility-query p95 in `results/e3-before/` and `results/e3-after/`.
+
 ## Running the tests (no Docker needed)
 
 ```

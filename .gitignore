@@ -10,3 +10,4 @@ results/raw/
 results/*/sent.log
 results/*/ack.log
 results/generator_state.json.tmp
+results/*/*.both

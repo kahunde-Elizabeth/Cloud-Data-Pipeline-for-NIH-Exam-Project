@@ -1,0 +1,76 @@
+ Container cloud-data-pipeline-for-nih-exam-project-generator-run-d68dbd6452d8 Creating 
+ Container cloud-data-pipeline-for-nih-exam-project-generator-run-d68dbd6452d8 Created 
+run e2: e2-step (campaign burst + step-stress), k = 20, 112 tablets, about 116,138 records over 40 min
+[   10 s] target    1.4/s  acked    0.0/s  total acked       0  waiting on tablets      6  429 0  errors 0
+[   20 s] target    2.7/s  acked    0.9/s  total acked       9  waiting on tablets     18  429 0  errors 0
+[   30 s] target    4.1/s  acked    1.1/s  total acked      20  waiting on tablets     41  429 0  errors 0
+[   40 s] target    5.4/s  acked    1.8/s  total acked      38  waiting on tablets     70  429 0  errors 0
+[   50 s] target    6.8/s  acked    4.2/s  total acked      80  waiting on tablets     89  429 0  errors 0
+[   60 s] target    8.2/s  acked    5.0/s  total acked     130  waiting on tablets    114  429 0  errors 0
+[   70 s] target    9.5/s  acked    7.1/s  total acked     201  waiting on tablets    132  429 0  errors 0
+[   80 s] target   10.9/s  acked    5.3/s  total acked     254  waiting on tablets    180  429 0  errors 0
+[   90 s] target   12.2/s  acked   11.6/s  total acked     370  waiting on tablets    180  429 0  errors 0
+[  100 s] target   13.6/s  acked   10.4/s  total acked     474  waiting on tablets    205  429 0  errors 0
+[  110 s] target   14.9/s  acked   12.2/s  total acked     596  waiting on tablets    226  429 0  errors 0
+[  120 s] target   16.3/s  acked   11.1/s  total acked     707  waiting on tablets    271  429 0  errors 0
+[  130 s] target   17.7/s  acked   16.9/s  total acked     876  waiting on tablets    273  429 0  errors 0
+[  140 s] target   19.0/s  acked   13.5/s  total acked    1011  waiting on tablets    320  429 0  errors 0
+[  150 s] target   20.4/s  acked   15.9/s  total acked    1170  waiting on tablets    360  429 0  errors 0
+[  160 s] target   21.7/s  acked   18.3/s  total acked    1353  waiting on tablets    386  429 0  errors 0
+[  170 s] target   23.1/s  acked   14.0/s  total acked    1493  waiting on tablets    470  429 0  errors 0
+[  180 s] target   24.4/s  acked   21.9/s  total acked    1712  waiting on tablets    490  429 0  errors 0
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/srv/app/generate.py", line 277, in run
+    await asyncio.gather(*work)
+  File "/srv/app/generate.py", line 151, in produce
+    await asyncio.sleep(0.1)
+  File "/usr/local/lib/python3.12/asyncio/tasks.py", line 665, in sleep
+    return await future
+           ^^^^^^^^^^^^
+asyncio.exceptions.CancelledError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/asyncio/runners.py", line 123, in run
+    raise KeyboardInterrupt()
+KeyboardInterrupt
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/srv/app/generate.py", line 354, in <module>
+    main()
+  File "/srv/app/generate.py", line 348, in main
+    result = asyncio.run(Generator(args).run())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/asyncio/runners.py", line 194, in run
+    with Runner(debug=debug, loop_factory=loop_factory) as runner:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/asyncio/runners.py", line 62, in __exit__
+    self.close()
+  File "/usr/local/lib/python3.12/asyncio/runners.py", line 72, in close
+    loop.run_until_complete(
+  File "/usr/local/lib/python3.12/asyncio/base_events.py", line 678, in run_until_complete
+    self.run_forever()
+  File "/usr/local/lib/python3.12/asyncio/base_events.py", line 645, in run_forever
+    self._run_once()
+  File "/usr/local/lib/python3.12/asyncio/base_events.py", line 1961, in _run_once
+    event_list = self._selector.select(timeout)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/selectors.py", line 468, in select
+    fd_event_list = self._selector.poll(timeout, max_ev)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
+

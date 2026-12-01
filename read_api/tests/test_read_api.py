@@ -21,6 +21,7 @@ USERS = {
 class FakeStore:
     def __init__(self):
         self.audits, self.coverage_reads, self.alert_reads = [], 0, []
+        self.facility_reads = 0
         self.audit_fails = self.db_down = False
 
     async def user(self, username):
@@ -36,6 +37,11 @@ class FakeStore:
     async def coverage(self, district_id):
         self.coverage_reads += 1
         return [r for r in ROWS if district_id is None or r[0] == district_id]
+
+    async def facility(self, facility_id, days):
+        self.facility_reads += 1
+        district = {"F0001": "D001", "F0002": "D002"}.get(facility_id)
+        return district, ([{"vaccine": "BCG", "dose": 1, "doses": 4}] if district else [])
 
     async def alerts(self, district_id, hours):
         self.alert_reads.append((district_id, hours))
@@ -187,3 +193,30 @@ def test_analyst_sees_all_alerts_or_one_district(env):
     assert get(client, "/v1/alerts?district=D002&hours=6", "analyst_national").json()["count"] == 1
     assert store.alert_reads[-1] == ("D002", 6)
     assert store.audits[-2][2] == "alerts/national"
+
+
+def test_facility_rules(env):
+    client, store, _ = env
+    r = get(client, "/v1/coverage/facilities/F0001", "officer_d001")
+    assert r.status_code == 200 and r.json()["total_doses"] == 4
+    assert store.audits[-1][1:3] == ("read", "coverage/facility/F0001")
+    r = get(client, "/v1/coverage/facilities/F0002", "officer_d001")
+    assert r.status_code == 403 and store.audits[-1][1] == "read_denied"
+    assert get(client, "/v1/coverage/facilities/F0002", "analyst_national").status_code == 200
+    assert get(client, "/v1/coverage/facilities/F9999", "analyst_national").status_code == 404
+    assert get(client, "/v1/coverage/facilities/bad", "analyst_national").status_code == 400
+
+
+def test_user_lookup_is_cached():
+    import asyncio
+    from app.main import Store
+    s = Store("unused")
+    calls = []
+
+    async def fake(username):
+        calls.append(username)
+        return {"user_id": 1, "role": "national_analyst", "district_id": None}
+    s._user_from_db = fake
+    for _ in range(5):
+        asyncio.run(s.user("analyst_001"))
+    assert calls == ["analyst_001"]

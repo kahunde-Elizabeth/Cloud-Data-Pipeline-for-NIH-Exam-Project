@@ -1,0 +1,26 @@
+{
+ "run_id": "e3-after4",
+ "virtual_users": 200,
+ "minutes": 10.0,
+ "requests": 24081,
+ "requests_per_s": 40.1,
+ "http_status": {
+  "502": 2041,
+  "200": 22040
+ },
+ "cache_hit_share_of_summaries": 0.923,
+ "latency_ms": {
+  "summary": {
+   "n": 15538,
+   "p50": 2103.6,
+   "p95": 9116.4,
+   "p99": 14565.6
+  },
+  "facility": {
+   "n": 6502,
+   "p50": 2248.3,
+   "p95": 9414.6,
+   "p99": 15261.8
+  }
+ }
+}

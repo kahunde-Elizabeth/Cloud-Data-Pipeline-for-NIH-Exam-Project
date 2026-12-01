@@ -1,0 +1,1275 @@
+{
+ "run_id": "e6",
+ "records": 100,
+ "ties": 10,
+ "edit_batches": 23,
+ "re_sent_batches": 3,
+ "matches_policy": 100,
+ "pass": true,
+ "policy": "last writer wins on (hlc, facility_id); losing edit kept in record_history",
+ "examples": [
+  {
+   "record_id": "59f41fd7-8767-4778-8c64-36cea4b484d3",
+   "tie": false,
+   "expected": "SYN-E6-000-A",
+   "stored": "SYN-E6-000-A",
+   "version": 2,
+   "history": [
+    "applied",
+    "lost_conflict"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "0aaa07cf-ec1c-40d5-9dad-cc841fb8f939",
+   "tie": false,
+   "expected": "SYN-E6-001-B",
+   "stored": "SYN-E6-001-B",
+   "version": 3,
+   "history": [
+    "applied",
+    "applied"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "b3c1f795-349e-4a01-bdf3-886190bcb9a1",
+   "tie": false,
+   "expected": "SYN-E6-002-A",
+   "stored": "SYN-E6-002-A",
+   "version": 2,
+   "history": [
+    "applied",
+    "lost_conflict"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "cee6036d-2825-4ef5-979e-3f0d8be57e46",
+   "tie": false,
+   "expected": "SYN-E6-003-B",
+   "stored": "SYN-E6-003-B",
+   "version": 3,
+   "history": [
+    "applied",
+    "applied"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "6278d520-4e92-4313-9bf6-1e57c474b101",
+   "tie": false,
+   "expected": "SYN-E6-004-B",
+   "stored": "SYN-E6-004-B",
+   "version": 3,
+   "history": [
+    "applied",
+    "applied"
+   ],
+   "ok": true
+  }
+ ],
+ "failures": [],
+ "all": [
+  {
+   "record_id": "59f41fd7-8767-4778-8c64-36cea4b484d3",
+   "tie": false,
+   "expected": "SYN-E6-000-A",
+   "stored": "SYN-E6-000-A",
+   "version": 2,
+   "history": [
+    "applied",
+    "lost_conflict"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "0aaa07cf-ec1c-40d5-9dad-cc841fb8f939",
+   "tie": false,
+   "expected": "SYN-E6-001-B",
+   "stored": "SYN-E6-001-B",
+   "version": 3,
+   "history": [
+    "applied",
+    "applied"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "b3c1f795-349e-4a01-bdf3-886190bcb9a1",
+   "tie": false,
+   "expected": "SYN-E6-002-A",
+   "stored": "SYN-E6-002-A",
+   "version": 2,
+   "history": [
+    "applied",
+    "lost_conflict"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "cee6036d-2825-4ef5-979e-3f0d8be57e46",
+   "tie": false,
+   "expected": "SYN-E6-003-B",
+   "stored": "SYN-E6-003-B",
+   "version": 3,
+   "history": [
+    "applied",
+    "applied"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "6278d520-4e92-4313-9bf6-1e57c474b101",
+   "tie": false,
+   "expected": "SYN-E6-004-B",
+   "stored": "SYN-E6-004-B",
+   "version": 3,
+   "history": [
+    "applied",
+    "applied"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "4a46a02b-58f8-4141-9678-4f1c11678665",
+   "tie": false,
+   "expected": "SYN-E6-005-A",
+   "stored": "SYN-E6-005-A",
+   "version": 2,
+   "history": [
+    "applied",
+    "lost_conflict"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "b2d068f3-1407-4d5d-9df2-ad7a5619766a",
+   "tie": false,
+   "expected": "SYN-E6-006-B",
+   "stored": "SYN-E6-006-B",
+   "version": 2,
+   "history": [
+    "applied",
+    "lost_conflict"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "94bcc2dc-5aa2-4042-8501-47d3df53a4da",
+   "tie": false,
+   "expected": "SYN-E6-007-A",
+   "stored": "SYN-E6-007-A",
+   "version": 2,
+   "history": [
+    "applied",
+    "lost_conflict"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "ad1f54f5-342f-425d-8d99-41bb5e5ec7a8",
+   "tie": false,
+   "expected": "SYN-E6-008-A",
+   "stored": "SYN-E6-008-A",
+   "version": 2,
+   "history": [
+    "applied",
+    "lost_conflict"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "de93fc01-0df7-4737-a6c6-73be7aea5956",
+   "tie": false,
+   "expected": "SYN-E6-009-B",
+   "stored": "SYN-E6-009-B",
+   "version": 3,
+   "history": [
+    "applied",
+    "applied"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "c5cf3d0c-ddd2-410a-ae1d-146eae630112",
+   "tie": false,
+   "expected": "SYN-E6-010-A",
+   "stored": "SYN-E6-010-A",
+   "version": 3,
+   "history": [
+    "applied",
+    "applied"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "3e55cc0e-d5f7-4a11-88f2-4fd3fdcf1bd5",
+   "tie": false,
+   "expected": "SYN-E6-011-B",
+   "stored": "SYN-E6-011-B",
+   "version": 3,
+   "history": [
+    "applied",
+    "applied"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "ca6b3620-badc-4ef1-92e0-f2e3e79d55d1",
+   "tie": true,
+   "expected": "SYN-E6-012-B",
+   "stored": "SYN-E6-012-B",
+   "version": 3,
+   "history": [
+    "applied",
+    "applied"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "49bb9a5f-b1d4-45d6-8235-df71b92b7d26",
+   "tie": false,
+   "expected": "SYN-E6-013-A",
+   "stored": "SYN-E6-013-A",
+   "version": 3,
+   "history": [
+    "applied",
+    "applied"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "2da07976-3a48-46be-835b-7cb59163aff4",
+   "tie": false,
+   "expected": "SYN-E6-014-B",
+   "stored": "SYN-E6-014-B",
+   "version": 3,
+   "history": [
+    "applied",
+    "applied"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "26724405-a3c4-4edc-9d0c-99070b7f63ea",
+   "tie": false,
+   "expected": "SYN-E6-015-B",
+   "stored": "SYN-E6-015-B",
+   "version": 2,
+   "history": [
+    "applied",
+    "lost_conflict"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "e6d8d608-115a-42aa-973c-8c34542117bd",
+   "tie": false,
+   "expected": "SYN-E6-016-B",
+   "stored": "SYN-E6-016-B",
+   "version": 3,
+   "history": [
+    "applied",
+    "applied"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "8ba8981f-0d4d-400f-81fe-976fcbcb9c01",
+   "tie": true,
+   "expected": "SYN-E6-017-A",
+   "stored": "SYN-E6-017-A",
+   "version": 3,
+   "history": [
+    "applied",
+    "applied"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "7ef7e897-687d-49cc-9337-836ce8e56e98",
+   "tie": true,
+   "expected": "SYN-E6-018-B",
+   "stored": "SYN-E6-018-B",
+   "version": 2,
+   "history": [
+    "applied",
+    "lost_conflict"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "c33d414c-7941-4f06-8e7b-0209e82c35fe",
+   "tie": false,
+   "expected": "SYN-E6-019-A",
+   "stored": "SYN-E6-019-A",
+   "version": 3,
+   "history": [
+    "applied",
+    "applied"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "914f047f-8761-4b1e-8b72-553c9c6741f2",
+   "tie": false,
+   "expected": "SYN-E6-020-B",
+   "stored": "SYN-E6-020-B",
+   "version": 2,
+   "history": [
+    "applied",
+    "lost_conflict"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "4d047353-9f6f-4675-8ece-4fa45cead895",
+   "tie": false,
+   "expected": "SYN-E6-021-B",
+   "stored": "SYN-E6-021-B",
+   "version": 2,
+   "history": [
+    "applied",
+    "lost_conflict"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "1bd7c6c5-a3ec-40a3-9699-175c31411e73",
+   "tie": false,
+   "expected": "SYN-E6-022-B",
+   "stored": "SYN-E6-022-B",
+   "version": 2,
+   "history": [
+    "applied",
+    "lost_conflict"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "4a2172fc-1c28-4e93-84b2-0e02c6ba5fa7",
+   "tie": false,
+   "expected": "SYN-E6-023-A",
+   "stored": "SYN-E6-023-A",
+   "version": 3,
+   "history": [
+    "applied",
+    "applied"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "3f2a86eb-2511-4c59-8750-07b529df9972",
+   "tie": false,
+   "expected": "SYN-E6-024-A",
+   "stored": "SYN-E6-024-A",
+   "version": 3,
+   "history": [
+    "applied",
+    "applied"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "93f90053-9559-479e-ad53-b953dedf06b3",
+   "tie": false,
+   "expected": "SYN-E6-025-B",
+   "stored": "SYN-E6-025-B",
+   "version": 2,
+   "history": [
+    "applied",
+    "lost_conflict"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "266dcc54-e306-463c-9fee-680efe0c254d",
+   "tie": false,
+   "expected": "SYN-E6-026-A",
+   "stored": "SYN-E6-026-A",
+   "version": 3,
+   "history": [
+    "applied",
+    "applied"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "cff55d0c-ccf3-42b8-a268-85012f65b7b0",
+   "tie": false,
+   "expected": "SYN-E6-027-B",
+   "stored": "SYN-E6-027-B",
+   "version": 2,
+   "history": [
+    "applied",
+    "lost_conflict"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "57723a5a-6777-44b2-b2a8-7a75b2831891",
+   "tie": false,
+   "expected": "SYN-E6-028-A",
+   "stored": "SYN-E6-028-A",
+   "version": 3,
+   "history": [
+    "applied",
+    "applied"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "d9b3e96f-15c0-48f2-981f-0c4719ddc6ea",
+   "tie": false,
+   "expected": "SYN-E6-029-A",
+   "stored": "SYN-E6-029-A",
+   "version": 3,
+   "history": [
+    "applied",
+    "applied"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "dfa6d673-7a96-45a7-b69a-2e5c67c8d6a7",
+   "tie": true,
+   "expected": "SYN-E6-030-B",
+   "stored": "SYN-E6-030-B",
+   "version": 2,
+   "history": [
+    "applied",
+    "lost_conflict"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "8c34fddb-1216-4a1a-8783-86e23a9baf85",
+   "tie": false,
+   "expected": "SYN-E6-031-B",
+   "stored": "SYN-E6-031-B",
+   "version": 2,
+   "history": [
+    "applied",
+    "lost_conflict"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "83acc7e6-b809-4baa-a8f5-6d42e752a2f3",
+   "tie": false,
+   "expected": "SYN-E6-032-B",
+   "stored": "SYN-E6-032-B",
+   "version": 2,
+   "history": [
+    "applied",
+    "lost_conflict"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "badef073-3a46-46d4-ab00-3e767edf0470",
+   "tie": false,
+   "expected": "SYN-E6-033-B",
+   "stored": "SYN-E6-033-B",
+   "version": 2,
+   "history": [
+    "applied",
+    "lost_conflict"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "fbcadb3a-c152-4f58-a8ad-8eba6c29df3c",
+   "tie": false,
+   "expected": "SYN-E6-034-A",
+   "stored": "SYN-E6-034-A",
+   "version": 3,
+   "history": [
+    "applied",
+    "applied"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "950b20db-eb05-45d3-9524-6cbc453f6e4b",
+   "tie": false,
+   "expected": "SYN-E6-035-A",
+   "stored": "SYN-E6-035-A",
+   "version": 3,
+   "history": [
+    "applied",
+    "applied"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "0381e974-89d4-489b-8c0d-94f91c73f69b",
+   "tie": false,
+   "expected": "SYN-E6-036-A",
+   "stored": "SYN-E6-036-A",
+   "version": 3,
+   "history": [
+    "applied",
+    "applied"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "284eb81f-45c1-4cb5-84b3-c22aaac0a8cc",
+   "tie": false,
+   "expected": "SYN-E6-037-B",
+   "stored": "SYN-E6-037-B",
+   "version": 2,
+   "history": [
+    "applied",
+    "lost_conflict"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "5b593320-aa37-4426-b893-a3de8c7f0fe3",
+   "tie": false,
+   "expected": "SYN-E6-038-A",
+   "stored": "SYN-E6-038-A",
+   "version": 3,
+   "history": [
+    "applied",
+    "applied"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "1f341736-989d-4494-8aa4-7aae43b68c32",
+   "tie": false,
+   "expected": "SYN-E6-039-B",
+   "stored": "SYN-E6-039-B",
+   "version": 2,
+   "history": [
+    "applied",
+    "lost_conflict"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "93e7b6f1-31dc-4962-902f-c166b4cedaad",
+   "tie": false,
+   "expected": "SYN-E6-040-B",
+   "stored": "SYN-E6-040-B",
+   "version": 2,
+   "history": [
+    "applied",
+    "lost_conflict"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "cfcdaf93-5ec6-4897-8ed0-3ac29df98eca",
+   "tie": false,
+   "expected": "SYN-E6-041-B",
+   "stored": "SYN-E6-041-B",
+   "version": 2,
+   "history": [
+    "applied",
+    "lost_conflict"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "4c0834ce-70a4-460a-9b87-74bc2a6f2fc1",
+   "tie": true,
+   "expected": "SYN-E6-042-A",
+   "stored": "SYN-E6-042-A",
+   "version": 3,
+   "history": [
+    "applied",
+    "applied"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "35ef7fd2-2d13-4d81-8997-680d2fc30c51",
+   "tie": false,
+   "expected": "SYN-E6-043-A",
+   "stored": "SYN-E6-043-A",
+   "version": 3,
+   "history": [
+    "applied",
+    "applied"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "4fadfdd3-3d7f-4506-9fde-bf66894f46b5",
+   "tie": false,
+   "expected": "SYN-E6-044-A",
+   "stored": "SYN-E6-044-A",
+   "version": 2,
+   "history": [
+    "applied",
+    "lost_conflict"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "dc10baa5-ac98-4e23-85df-d59b00ad1d68",
+   "tie": false,
+   "expected": "SYN-E6-045-A",
+   "stored": "SYN-E6-045-A",
+   "version": 3,
+   "history": [
+    "applied",
+    "applied"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "3ae990b5-d06f-4f60-92d4-523a69df0419",
+   "tie": false,
+   "expected": "SYN-E6-046-B",
+   "stored": "SYN-E6-046-B",
+   "version": 3,
+   "history": [
+    "applied",
+    "applied"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "30145de3-603f-4214-aa9b-25d951cff4d5",
+   "tie": false,
+   "expected": "SYN-E6-047-B",
+   "stored": "SYN-E6-047-B",
+   "version": 2,
+   "history": [
+    "applied",
+    "lost_conflict"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "e797131c-9d52-47bb-b28a-0395563d288e",
+   "tie": false,
+   "expected": "SYN-E6-048-B",
+   "stored": "SYN-E6-048-B",
+   "version": 2,
+   "history": [
+    "applied",
+    "lost_conflict"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "65119b1a-f551-430b-b72f-2789b8876b08",
+   "tie": false,
+   "expected": "SYN-E6-049-B",
+   "stored": "SYN-E6-049-B",
+   "version": 2,
+   "history": [
+    "applied",
+    "lost_conflict"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "456d19b8-9fdf-489f-b9b2-54abf16a794a",
+   "tie": false,
+   "expected": "SYN-E6-050-B",
+   "stored": "SYN-E6-050-B",
+   "version": 3,
+   "history": [
+    "applied",
+    "applied"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "201a293c-f839-42cb-b3ee-fab775000336",
+   "tie": false,
+   "expected": "SYN-E6-051-B",
+   "stored": "SYN-E6-051-B",
+   "version": 3,
+   "history": [
+    "applied",
+    "applied"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "6a945d87-f376-4857-9424-3b634e54bbc0",
+   "tie": false,
+   "expected": "SYN-E6-052-A",
+   "stored": "SYN-E6-052-A",
+   "version": 2,
+   "history": [
+    "applied",
+    "lost_conflict"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "acd879c7-290f-4034-8352-95214b765090",
+   "tie": false,
+   "expected": "SYN-E6-053-B",
+   "stored": "SYN-E6-053-B",
+   "version": 3,
+   "history": [
+    "applied",
+    "applied"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "7d3117f8-8fad-41e0-9b09-c638adb62634",
+   "tie": true,
+   "expected": "SYN-E6-054-B",
+   "stored": "SYN-E6-054-B",
+   "version": 3,
+   "history": [
+    "applied",
+    "applied"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "8ad90055-e00c-42f5-b034-773b8bfcb055",
+   "tie": false,
+   "expected": "SYN-E6-055-B",
+   "stored": "SYN-E6-055-B",
+   "version": 3,
+   "history": [
+    "applied",
+    "applied"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "c349a3cf-b31b-46b7-bd48-22fec40a356a",
+   "tie": false,
+   "expected": "SYN-E6-056-A",
+   "stored": "SYN-E6-056-A",
+   "version": 2,
+   "history": [
+    "applied",
+    "lost_conflict"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "2f744f19-78c8-4f84-a9cf-6596143b21d1",
+   "tie": false,
+   "expected": "SYN-E6-057-A",
+   "stored": "SYN-E6-057-A",
+   "version": 2,
+   "history": [
+    "applied",
+    "lost_conflict"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "0e382a7c-f542-4a0f-a2f9-611cf254a356",
+   "tie": false,
+   "expected": "SYN-E6-058-B",
+   "stored": "SYN-E6-058-B",
+   "version": 3,
+   "history": [
+    "applied",
+    "applied"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "dd9f5ddb-7249-4f46-9012-ff07947cb981",
+   "tie": false,
+   "expected": "SYN-E6-059-B",
+   "stored": "SYN-E6-059-B",
+   "version": 3,
+   "history": [
+    "applied",
+    "applied"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "98b89d99-ecdc-4c05-ac52-df82fc272d22",
+   "tie": false,
+   "expected": "SYN-E6-060-A",
+   "stored": "SYN-E6-060-A",
+   "version": 3,
+   "history": [
+    "applied",
+    "applied"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "e76e03d1-7f81-41ec-b549-2a6ecad6eb02",
+   "tie": false,
+   "expected": "SYN-E6-061-B",
+   "stored": "SYN-E6-061-B",
+   "version": 2,
+   "history": [
+    "applied",
+    "lost_conflict"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "b53659c0-a40b-4fab-86f3-b86c9fe870c8",
+   "tie": false,
+   "expected": "SYN-E6-062-B",
+   "stored": "SYN-E6-062-B",
+   "version": 2,
+   "history": [
+    "applied",
+    "lost_conflict"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "a9ee3483-dc62-4d31-9c7c-a482cbab41f5",
+   "tie": false,
+   "expected": "SYN-E6-063-B",
+   "stored": "SYN-E6-063-B",
+   "version": 2,
+   "history": [
+    "applied",
+    "lost_conflict"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "c22e8b74-285d-44b3-a088-50d8401b4894",
+   "tie": false,
+   "expected": "SYN-E6-064-A",
+   "stored": "SYN-E6-064-A",
+   "version": 3,
+   "history": [
+    "applied",
+    "applied"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "adffa057-5ba1-4a04-a667-325fb7a2d2e8",
+   "tie": false,
+   "expected": "SYN-E6-065-B",
+   "stored": "SYN-E6-065-B",
+   "version": 2,
+   "history": [
+    "applied",
+    "lost_conflict"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "c24ddfc5-d848-42a4-9960-d9bb1049689b",
+   "tie": false,
+   "expected": "SYN-E6-066-B",
+   "stored": "SYN-E6-066-B",
+   "version": 2,
+   "history": [
+    "applied",
+    "lost_conflict"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "521c8801-f5a7-418c-865c-3f0a203ea1bd",
+   "tie": false,
+   "expected": "SYN-E6-067-A",
+   "stored": "SYN-E6-067-A",
+   "version": 3,
+   "history": [
+    "applied",
+    "applied"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "cfaf8798-d924-4e43-b2ef-5e0d874c9cd3",
+   "tie": false,
+   "expected": "SYN-E6-068-A",
+   "stored": "SYN-E6-068-A",
+   "version": 3,
+   "history": [
+    "applied",
+    "applied"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "7cb6abdd-a817-44d8-9222-7ba5083041c7",
+   "tie": false,
+   "expected": "SYN-E6-069-A",
+   "stored": "SYN-E6-069-A",
+   "version": 3,
+   "history": [
+    "applied",
+    "applied"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "89691374-ecd4-4feb-96bf-d75a856f2ef2",
+   "tie": false,
+   "expected": "SYN-E6-070-A",
+   "stored": "SYN-E6-070-A",
+   "version": 2,
+   "history": [
+    "applied",
+    "lost_conflict"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "44a616ae-99f7-4e13-90a2-adba1ea601f5",
+   "tie": false,
+   "expected": "SYN-E6-071-B",
+   "stored": "SYN-E6-071-B",
+   "version": 3,
+   "history": [
+    "applied",
+    "applied"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "38292848-5920-44c7-afd1-98281396e8e7",
+   "tie": false,
+   "expected": "SYN-E6-072-A",
+   "stored": "SYN-E6-072-A",
+   "version": 2,
+   "history": [
+    "applied",
+    "lost_conflict"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "949cf8e3-247f-4c96-bf95-21a44e335f41",
+   "tie": false,
+   "expected": "SYN-E6-073-B",
+   "stored": "SYN-E6-073-B",
+   "version": 3,
+   "history": [
+    "applied",
+    "applied"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "4e68dc53-b9a1-4ce2-9342-bd35480ad920",
+   "tie": false,
+   "expected": "SYN-E6-074-B",
+   "stored": "SYN-E6-074-B",
+   "version": 3,
+   "history": [
+    "applied",
+    "applied"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "efe2b8d6-d8d8-4bc4-a4b1-cfc73414e296",
+   "tie": false,
+   "expected": "SYN-E6-075-B",
+   "stored": "SYN-E6-075-B",
+   "version": 3,
+   "history": [
+    "applied",
+    "applied"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "16b06c5f-51f9-494f-bf26-c6c8fc345f65",
+   "tie": false,
+   "expected": "SYN-E6-076-B",
+   "stored": "SYN-E6-076-B",
+   "version": 3,
+   "history": [
+    "applied",
+    "applied"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "750bac13-586a-44f0-a677-bd05765f8369",
+   "tie": false,
+   "expected": "SYN-E6-077-B",
+   "stored": "SYN-E6-077-B",
+   "version": 3,
+   "history": [
+    "applied",
+    "applied"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "0ff4223f-a543-464a-8097-2b9715520bb0",
+   "tie": false,
+   "expected": "SYN-E6-078-B",
+   "stored": "SYN-E6-078-B",
+   "version": 3,
+   "history": [
+    "applied",
+    "applied"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "b8682b80-3235-4e86-a239-e0f853a5ffde",
+   "tie": true,
+   "expected": "SYN-E6-079-B",
+   "stored": "SYN-E6-079-B",
+   "version": 3,
+   "history": [
+    "applied",
+    "applied"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "0dcebf89-80ea-41ff-a091-ecb3abae4488",
+   "tie": true,
+   "expected": "SYN-E6-080-A",
+   "stored": "SYN-E6-080-A",
+   "version": 2,
+   "history": [
+    "applied",
+    "lost_conflict"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "e21daeac-2a26-4abd-9765-18c4b9f81a0e",
+   "tie": false,
+   "expected": "SYN-E6-081-B",
+   "stored": "SYN-E6-081-B",
+   "version": 3,
+   "history": [
+    "applied",
+    "applied"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "b270441c-f31d-4a03-b0c5-fff03677ef8c",
+   "tie": false,
+   "expected": "SYN-E6-082-B",
+   "stored": "SYN-E6-082-B",
+   "version": 3,
+   "history": [
+    "applied",
+    "applied"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "811fab3a-7a45-4069-8af6-82e85b9eda9d",
+   "tie": false,
+   "expected": "SYN-E6-083-B",
+   "stored": "SYN-E6-083-B",
+   "version": 3,
+   "history": [
+    "applied",
+    "applied"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "1af93361-a4f1-4cd3-846d-ad62529d2e23",
+   "tie": false,
+   "expected": "SYN-E6-084-B",
+   "stored": "SYN-E6-084-B",
+   "version": 3,
+   "history": [
+    "applied",
+    "applied"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "ec49fa68-a028-4385-8d71-e7c35c30d4eb",
+   "tie": false,
+   "expected": "SYN-E6-085-A",
+   "stored": "SYN-E6-085-A",
+   "version": 2,
+   "history": [
+    "applied",
+    "lost_conflict"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "1cb8898d-bc19-4492-9bf6-db97d7fabad8",
+   "tie": false,
+   "expected": "SYN-E6-086-B",
+   "stored": "SYN-E6-086-B",
+   "version": 3,
+   "history": [
+    "applied",
+    "applied"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "6c9e8ae4-1132-4f7b-9601-59f18b785b25",
+   "tie": true,
+   "expected": "SYN-E6-087-B",
+   "stored": "SYN-E6-087-B",
+   "version": 3,
+   "history": [
+    "applied",
+    "applied"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "bd51f33b-a70f-4aaf-bc92-28fa30fea157",
+   "tie": false,
+   "expected": "SYN-E6-088-A",
+   "stored": "SYN-E6-088-A",
+   "version": 2,
+   "history": [
+    "applied",
+    "lost_conflict"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "1a11bcf3-a740-4471-80b7-a0373ce335ca",
+   "tie": false,
+   "expected": "SYN-E6-089-B",
+   "stored": "SYN-E6-089-B",
+   "version": 3,
+   "history": [
+    "applied",
+    "applied"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "ba2afd6f-e580-41b0-a4d2-12aba8967a26",
+   "tie": false,
+   "expected": "SYN-E6-090-B",
+   "stored": "SYN-E6-090-B",
+   "version": 3,
+   "history": [
+    "applied",
+    "applied"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "e6b5ad67-3eb9-4549-8008-a739ff095437",
+   "tie": true,
+   "expected": "SYN-E6-091-A",
+   "stored": "SYN-E6-091-A",
+   "version": 2,
+   "history": [
+    "applied",
+    "lost_conflict"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "12b9f234-643f-472d-993a-b948b5a6376c",
+   "tie": false,
+   "expected": "SYN-E6-092-A",
+   "stored": "SYN-E6-092-A",
+   "version": 2,
+   "history": [
+    "applied",
+    "lost_conflict"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "2e8c9e09-10bb-4aae-b8e3-714d3700d6bc",
+   "tie": false,
+   "expected": "SYN-E6-093-A",
+   "stored": "SYN-E6-093-A",
+   "version": 2,
+   "history": [
+    "applied",
+    "lost_conflict"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "0149ae56-a43c-43a2-b224-8e97421f9857",
+   "tie": false,
+   "expected": "SYN-E6-094-B",
+   "stored": "SYN-E6-094-B",
+   "version": 3,
+   "history": [
+    "applied",
+    "applied"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "0d3655f0-525c-439c-b26c-b5ed4070caa6",
+   "tie": false,
+   "expected": "SYN-E6-095-B",
+   "stored": "SYN-E6-095-B",
+   "version": 3,
+   "history": [
+    "applied",
+    "applied"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "1275f154-3fb2-463c-8305-9a3a4f718a80",
+   "tie": false,
+   "expected": "SYN-E6-096-A",
+   "stored": "SYN-E6-096-A",
+   "version": 2,
+   "history": [
+    "applied",
+    "lost_conflict"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "c280b1f0-ba8a-46df-a20f-fa6500a6a1db",
+   "tie": false,
+   "expected": "SYN-E6-097-B",
+   "stored": "SYN-E6-097-B",
+   "version": 3,
+   "history": [
+    "applied",
+    "applied"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "d2bd82d7-43bb-42f3-9e39-1e91cd179d3c",
+   "tie": false,
+   "expected": "SYN-E6-098-B",
+   "stored": "SYN-E6-098-B",
+   "version": 3,
+   "history": [
+    "applied",
+    "applied"
+   ],
+   "ok": true
+  },
+  {
+   "record_id": "905b9b6c-907f-48cc-b8be-3238cad3ee2d",
+   "tie": false,
+   "expected": "SYN-E6-099-A",
+   "stored": "SYN-E6-099-A",
+   "version": 2,
+   "history": [
+    "applied",
+    "lost_conflict"
+   ],
+   "ok": true
+  }
+ ]
+}

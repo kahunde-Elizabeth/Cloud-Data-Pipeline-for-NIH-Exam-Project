@@ -23,6 +23,7 @@ import uuid
 from aiokafka import AIOKafkaConsumer, AIOKafkaProducer
 from prometheus_client import Counter, Gauge, Histogram, start_http_server
 
+from .edits import InvalidEdit, check_edit, is_edit
 from .store import Reject, Store
 from .validate import Invalid, check
 
@@ -46,6 +47,7 @@ RETRIES = Counter("processor_retries_skipped_total", "Re-sent records skipped (a
 REJECTED = Counter("processor_records_rejected_total", "Records sent to rejects", ["reason"])
 SKEWED = Counter("processor_records_skew_flagged_total", "Records kept with clock_skew_flag")
 DLQ = Counter("processor_dlq_total", "Messages sent to the DLQ")
+EDITS = Counter("processor_edits_total", "Edits by outcome", ["outcome"])
 LAG = Gauge("processor_lag_messages", "Messages waiting in each assigned partition", ["partition"])
 BATCH_TIME = Histogram("processor_batch_seconds", "Time to process one batch",
                        buckets=(0.05, 0.1, 0.25, 0.5, 1, 2, 5, 10, 30))
@@ -80,7 +82,7 @@ async def connect_kafka():
 
 async def process(messages, store: Store, producer: AIOKafkaProducer) -> None:
     started = time.perf_counter()
-    rows, rejects, dlq, offset_ids = [], [], [], {}
+    rows, rejects, dlq, offset_ids, edits = [], [], [], {}, []
     repeats_in_fetch = 0
 
     for m in messages:
@@ -89,6 +91,18 @@ async def process(messages, store: Store, producer: AIOKafkaProducer) -> None:
         except (ValueError, UnicodeDecodeError):
             dlq.append({"topic": m.topic, "partition": m.partition, "offset": m.offset,
                         "error": "not valid JSON", "raw": m.value.decode("utf-8", "replace")[:2000]})
+            continue
+        if is_edit(body):                     # E6: an edit of an existing record
+            try:
+                edits.append(check_edit(body, store.facilities))
+            except InvalidEdit as exc:
+                rid = body.get("record_id")
+                try:
+                    rid = uuid.UUID(str(rid))
+                except ValueError:
+                    rid = None
+                rejects.append(Reject(stable_id(m, "invalid_format", rid), rid, "invalid_format",
+                                      f"edit: {exc}", body))
             continue
         try:
             row = check(body, store.facilities)
@@ -125,6 +139,14 @@ async def process(messages, store: Store, producer: AIOKafkaProducer) -> None:
                     if attempt == 2:
                         dlq.append({"record_id": str(row.record_id), "error": str(row_exc)})
 
+    if edits:                                 # after the inserts, so a new record exists first
+        outcome = await store.apply_edits(edits)
+        for k, v in outcome.items():
+            EDITS.labels(outcome=k).inc(v)
+        log.info("%d edits: %d applied, %d lost a conflict (kept in record_history), "
+                 "%d repeated (skipped), %d for unknown records", len(edits), outcome["applied"],
+                 outcome["lost_conflict"], outcome["repeated"], outcome["unknown_record"])
+
     # publish rejects and DLQ entries BEFORE committing the offset (nothing is lost on a crash)
     sends = [await producer.send(REJECTS_TOPIC, json.dumps(j.as_message(), default=str).encode())
              for j in rejects + dup_rejects]
@@ -153,6 +175,12 @@ async def process(messages, store: Store, producer: AIOKafkaProducer) -> None:
 async def report_lag(consumer) -> None:
     """Backlog per partition = newest offset in the topic - next offset this copy will read."""
     try:
+        owned = {str(tp.partition) for tp in consumer.assignment()}
+        # After a rebalance this copy may no longer own a partition: drop its old value,
+        # otherwise the dashboard keeps adding a stale backlog that never goes to zero.
+        for labels in list(LAG._metrics):
+            if labels[0] not in owned:
+                LAG.remove(*labels)
         for tp in consumer.assignment():
             high = consumer.highwater(tp)
             if high is not None:
